@@ -137,7 +137,8 @@ Real session logs using Lonelog are valuable for demonstrating the notation. Con
 
 ## Version History
 
-- **v1.7.0** (Current) - Consolidation release: `d:` gives a verdict and `tbl:` gives content (`gen:` folded in), truthful comparisons, tags that accumulate with `category:value` states and `×N` counts, `[E:]` for events, parallel storylines, meta-note labels and retcons, specification summary appendix. Add-ons and companion notations aligned.
+- **v1.7.1** (Current) - Clarifications: repeated categories, commas and labelled numbers in tags, `≤` for roll-under systems, analog forms, several rolls on one line
+- **v1.7.0** - Consolidation release: `d:` gives a verdict and `tbl:` gives content (`gen:` folded in), truthful comparisons, tags that accumulate with `category:value` states and `×N` counts, `[E:]` for events, parallel storylines, meta-note labels and retcons, specification summary appendix. Add-ons and companion notations aligned.
 - **v1.6.0** - Lead/Assist `@(A > B)` and Joint Action `@(A+B)`
 - **v1.5.0** - `d:` is the preferred notation for oracle dice rolls
 - **v1.4.0** - `@(Name)` convention for multi-PC and companion play

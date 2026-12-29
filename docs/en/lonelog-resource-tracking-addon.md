@@ -2,10 +2,10 @@
 title: "Lonelog: Resource Tracking Add-on"
 subtitle: "Inventory, Supplies, and Wealth Notation"
 author: Roberto Bisceglie
-version: 1.2.0
+version: 1.2.1
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 requires: Core Notation (§3), Persistent Elements (§4.1), Progress Tracking (§4.2)
 ---
 
@@ -506,6 +506,8 @@ Inv: Short Sword (sharpened), Shield (cracked)
 --- END RESOURCES ---
 ```
 
+Inside an analog `RESOURCES` block, `PC:`, `Wealth:` and `Inv:` are field labels, not dialogue. `Wealth:` and `Inv:` belong to the `PC:` above them.
+
 **When to use it:**
 
 - At the **end of a session** to freeze state
@@ -827,6 +829,7 @@ This add-on extends [Lonelog](https://zeruhur.itch.io/lonelog) by Roberto Bisceg
 
 **Version History:**
 
+- v 1.2.1: Labels inside an analog `RESOURCES` block are fields, not dialogue. Aligned with Lonelog v1.7.1.
 - v 1.2.0: Charges are always `charges N/M`; new §1.6 on shared and stored gear (`owner:`, `where:`). Aligned with Lonelog v1.7: `[Wealth:]` is named after its owner (`[Wealth:Kael|Gold 45]`); named `[PC:]` tags, standard `d:` line for Ironsworn rolls. Quantities are `×N` counts (`[Inv:Torch|×3]`, `[Inv:Torch|×-1]`); qualitative levels use a `supplies:` category; likelihood on the question; explanations moved out of code blocks.
 - v 1.1.0: Block tags unified with `[BLOCK]`/`[/BLOCK]` convention; design principles updated
 - v 1.0.0: Rewritten as a compliant add-on (previously "Resource Tracking Module")

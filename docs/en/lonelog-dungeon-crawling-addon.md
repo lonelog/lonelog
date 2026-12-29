@@ -2,10 +2,10 @@
 title: "Lonelog: Dungeon Crawling Add-on"
 subtitle: "Optional Room Tracking for Dungeon Exploration"
 author: Roberto Bisceglie
-version: 1.2.0
+version: 1.2.1
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 requires: Core Notation (§3)
 ---
 
@@ -630,6 +630,7 @@ Written to address the [request](https://www.reddit.com/r/Solo_Roleplaying/comme
 
 **Version History:**
 
+- v 1.2.1: Aligned with Lonelog v1.7.1; no changes to the notation.
 - v 1.2.0: `[R:3]` is room R3 everywhere; `level:` category for multi-level dungeons; new §4.4 on exploration turns with core notation (timers, wandering checks); Dungeon World answers use `->`. Aligned with Lonelog v1.7: `status:` and `exits:` are categories, so a new status replaces the old one and fields can come in any order; exits are written `exits:N R2, E R7 secret`; `[E:]` marks events that happened; table result format; standard `[Track:]` counters; explanations moved out of code blocks.
 - v 1.1.1: Map reminders note what to draw, not room state; state stays in the Room tag
 - v 1.1.0: Block tags unified with `[BLOCK]`/`[/BLOCK]` convention; design principles updated
