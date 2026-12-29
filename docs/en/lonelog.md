@@ -421,7 +421,7 @@ Every tag has a name after the type prefix, player characters included: `[PC:Ale
 
 1. **Plain values add up.** Use `-value` to remove one and `old>new` to replace one.
 2. **A category holds one state.** A value written as `category:value` (§4.1.7) replaces whatever that category held in earlier tags. Use it for anything that can only be one thing at a time: a status, a position, a mood.
-3. **Numbers are set or adjusted.** `HP 6` sets a value; `HP-2` or `HP+3` adjusts it. The sign touches the name when you adjust; with a space, as in `ATK +3` or `Morale -1`, the signed number is the value itself.
+3. **Numbers are set or adjusted.** `HP 6` sets a value; `HP-2` or `HP+3` adjusts it.
 4. **Counts are numbers too.** `×12` is a count: a new count replaces the old one, and `×-1` or `×+2` adjusts it.
 
 - `[N:Jonah|friendly|injured]` — Establishes Jonah as friendly and injured
@@ -2261,7 +2261,7 @@ This appendix restates the rules of Lonelog in compact, normative form, for peop
 1. A tag has the form `[Type:Name|value|value…]`. `Name` MUST be present for every type.
 2. A value MAY be grouped as `category:v,v`.
 3. A tag MAY span several lines: `[Type:Name` on the first line, one `| value` per following line, and `]` on its own line. In the analog form, the continuation lines are indented without a leading `|`, each line starts a new value, and `]` closes the last line.
-4. Tags **accumulate**: a later tag for the same element adds its values to those already known. `-value` removes a value. `old>new` (or `old→new`) replaces one. A value written as `category:value` replaces whatever that category held in earlier tags; a category repeated within one tag forms a list. A comma always separates entries; `category:+v` and `category:-v` add or remove one entry in it. A number written as `Stat N` sets it; `Stat+N` and `Stat-N`, with no space before the sign, adjust it; `Stat +N` and `Stat -N` set a signed value. A labelled number is the same number with or without a category (`stat:HP 8`, `HP 8`). A count is written `×N`, is set by a new `×N` and adjusted by `×+N` or `×-N`. Counts MUST NOT be part of the name.
+4. Tags **accumulate**: a later tag for the same element adds its values to those already known. `-value` removes a value. `old>new` (or `old→new`) replaces one. A value written as `category:value` replaces whatever that category held in earlier tags; a category repeated within one tag forms a list. A comma always separates entries; `category:+v` and `category:-v` add or remove one entry in it. A number written as `Stat N` sets it; `Stat+N` and `Stat-N` adjust it. A labelled number is the same number with or without a category (`stat:HP 8`, `HP 8`). A count is written `×N`, is set by a new `×N` and adjusted by `×+N` or `×-N`. Counts MUST NOT be part of the name.
 5. `[#Type:Name]` refers to an element defined earlier and changes nothing.
 6. Core types are `PC`, `N`, `L`, `Thread`, `E`, `Clock`, `Track` and `Timer`. `Clock` and `Track` take `X/Y` after the name; `Timer` takes `X`; `E` takes no counter. A progress counter is set by restating it and adjusted with `+N` or `-N` after the name (`[Clock:Alert+1]`). A thread holds one state, changed with `old>new`. Add-ons MAY define further types.
 7. Values are identified by what they are, not by their position: a labelled number (`HP 6`), a count (`×12`), a category (`status:cleared`) or a plain value. Add-on tags SHOULD NOT depend on the order of their values.
