@@ -92,7 +92,8 @@ Real session logs using Lonelog are valuable for demonstrating the notation. Con
 
 ## Version History
 
-- **v1.7.0** (Current) - Consolidation release: `d:` gives a verdict and `tbl:` gives content (`gen:` folded in), truthful comparisons, accumulating tags, `[E:]` for events, parallel storylines, meta-note labels and retcons, specification summary appendix
+- **v1.7.1** (Current) - Clarifications: repeated categories, commas and labelled numbers in tags, `≤` for roll-under systems, analog forms, several rolls on one line
+- **v1.7.0** - Consolidation release: `d:` gives a verdict and `tbl:` gives content (`gen:` folded in), truthful comparisons, accumulating tags, `[E:]` for events, parallel storylines, meta-note labels and retcons, specification summary appendix
 - **v1.6.0** - Lead/Assist `@(A > B)` and Joint Action `@(A+B)`
 - **v1.5.0** - `d:` is now the preferred notation for oracle dice rolls; clarified when to use `d:`, `tbl:`, and `gen:` for oracle resolution
 - **v1.4.1** - Indentation clarified as optional and a readability aid, not structural

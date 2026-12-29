@@ -45,7 +45,7 @@ Add-ons extend the core notation for one kind of play. All live in `docs/en/`:
 - **`lonelog-wargaming-addon.md`** - Units, battles and campaigns
 - **`lonelog-addon-guidelines.md`** / **`lonelog-addon-template.md`** - Rules and a starter file for add-on authors
 
-Each add-on's frontmatter has `parent: Lonelog vX.Y.Z` (currently v1.7.0) and `requires:`.
+Each add-on's frontmatter has `parent: Lonelog vX.Y.Z` (currently v1.7.1) and `requires:`.
 
 ### Companion Notations
 
@@ -156,7 +156,7 @@ When adding or updating translations:
 Add-ons are standalone documents that extend the core notation. Follow `docs/en/lonelog-addon-guidelines.md`. In short:
 
 1. **Use descriptive titles**: e.g., "Lonelog: Combat Add-on"
-2. **Reference parent**: `parent: Lonelog v1.7.0`; when core changes, bump it and the add-on's own version, and add a version-history line
+2. **Reference parent**: `parent: Lonelog v1.7.1`; when core changes, bump it and the add-on's own version, and add a version-history line
 3. **Extend, don't replace**: no new symbols that clash with `@`, `?`, `d:`, `tbl:`, `->`, `=>` or Partylog's `!`
 4. **Follow core's tag rules**: counts are `×N` values, one-at-a-time states are `category:value`, fields don't depend on order, owned things are named after the owner
 5. **Keep them optional**: add-ons should be independently useful and not required for core notation

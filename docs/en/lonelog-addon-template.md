@@ -5,7 +5,7 @@ author: [Your name or handle]
 version: 0.1.0
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 requires: Core Notation (§3)
 ---
 

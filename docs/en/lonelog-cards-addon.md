@@ -2,10 +2,10 @@
 title: "Lonelog: Card Notation Add-on"
 subtitle: "A Standard Notation for Playing Cards in Session Logs"
 author: Roberto Bisceglie
-version: 1.1.0
+version: 1.1.1
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 requires: Core Notation (§3)
 ---
 
@@ -581,6 +581,7 @@ This add-on extends [Lonelog](https://zeruhur.itch.io/lonelog) by Roberto Bisceg
 
 **Version History:**
 
+- v1.1.1: Aligned with Lonelog v1.7.1; no changes to the notation.
 - v1.1.0: Added deck state (`[Deck:]` with `×N` and `out:`) and hands (`hand:` category); card identities always follow `=`; the oracle example no longer claims to be Ironsworn's. Aligned with Lonelog v1.7: draws that give content use `tbl:`, draws that give a verdict use `d:`. Explanations moved out of code blocks.
 - v1.0.0: Initial release
 

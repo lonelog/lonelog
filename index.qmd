@@ -23,7 +23,7 @@ listing:
 
 [A Standard Notation for Solo RPG Session Logging]{.hero-sub}
 
-[v1.7.0]{.version-pill}
+[v1.7.1]{.version-pill}
 
 A lightweight shorthand language designed to separate mechanics from fiction,
 stay compact at the table, and scale from quick one-shots to sprawling campaigns.

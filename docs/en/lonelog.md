@@ -2,7 +2,7 @@
 title: Lonelog
 subtitle: "A Standard Notation for Solo RPG Session Logging"
 author: Roberto Bisceglie
-version: 1.7.0
+version: 1.7.1
 license: CC BY-SA 4.0
 lang: en
 ---
@@ -2353,6 +2353,7 @@ This notation is inspired by the [Valley Standard](https://alfredvalley.itch.io/
 
 **Version History:**
 
+- v 1.7.1: Clarifications, with no new notation. A category repeated within one tag forms a list, a comma always separates entries, and a labelled number is the same with or without a category (§4.1.7). `≤` listed with the comparison operators for roll-under systems (§3.2.1). The one-line analog session header is valid (§5.2.2). Appendix D covers several rolls on one line, the analog multi-line tag, wrapped lines and the optional `lonelog` fence label. Appendix E.3 says that only a human reader can tell when a restated plain value replaces an earlier one. No log becomes invalid.
 - v 1.7.0: Consolidation release. Three equivalent forms for oracle answers, with likelihood on the question (§3.2.2). A standard `d:` line and truthful comparison operators: `<` replaces `≤` for failure, outcome abbreviations after `->`, and answer codes for compact logs (§3.2). Roll context moves before the dice as `+[…]`/`-[…]` (§4.1.9). `d:` gives a verdict, `tbl:` gives content, and `gen:` is folded into `tbl:` (§3.2.2, §4.3). `[E:]` marks events; counters use `[Clock:]` (§4.1.3). Tags accumulate, with `-tag` and `old>new` for changes, `category:value` for states that replace each other, `×N` for counts, and `+N`/`-N` to advance progress tags (§4.1, §4.2). Parallel storylines with POV declaration (§5.3.3). Suggested meta-note labels and retcons (§4.5). Line position and compact form (§3). New Appendix D (Specification Summary) and Appendix E (History and Migration). Rebuilt Appendix A; corrected system examples in §9; restructured and shortened throughout. No v1.6 log becomes invalid.
 - v 1.6.0: Added Lead/Assist `@(A > B)` and Joint Action `@(A+B)` syntax to §3.1.1, upstreamed from Partylog. Updated Appendix A.1.
 - v 1.5.0: Updated §3.2.2 — `d:` is now the preferred notation for oracle dice rolls, consistent with mechanics resolution. `->` alone demoted to shorthand. Clarified when to use `d:`, `tbl:`, and `gen:` for oracle resolution.

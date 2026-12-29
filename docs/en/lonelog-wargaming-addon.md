@@ -2,10 +2,10 @@
 title: "Lonelog: Solo Wargaming Add-on"
 subtitle: "Notation for Units, Battles, and Campaigns"
 author: Roberto Bisceglie
-version: 1.1.0
+version: 1.1.1
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 requires: Core Notation (§3)
 ---
 
@@ -1210,6 +1210,7 @@ The Solo Wargaming Add-on was prompted by community requests to support Battlete
 
 **Version History:**
 
+- v1.1.1: Examples keep one name per element, write numbers as `XP 6` and `Gold 50`, and put the dice before the target; repeated `rule:` entries form a list. Aligned with Lonelog v1.7.1.
 - v1.1.0: Corrected the BattleTech, Mordheim and Frostgrave examples (weapon damage and heat, d66 injuries, 2d6 advances, exploration, d20 rolls); armor values marked illustrative; the heat table replaced by a pointer to your system's heat scale. Aligned with Lonelog v1.7: campaign and hit-location rolls that give content use `tbl:`; tag changes use `old>new`; unit sizes are `×N` values, never part of the name; treasury changes are written as changes (`Gold+7gc`). World events: Partylog's `!` for GM-run games.
 - v1.0.0: Initial release
 

@@ -2,7 +2,7 @@
 title: Partylog
 subtitle: "A Standard Notation for Group RPG Session Logging"
 author: Roberto Bisceglie
-version: 1.1.0
+version: 1.1.1
 license: CC BY-SA 4.0
 lang: en
 ---
@@ -338,6 +338,7 @@ When comparing rolls to target numbers:
 | `vs` | Neutral "against"; the outcome says who won | `d: 18 vs DC 15 -> Success` |
 | `≥` or `>=` | Meets or beats the target | `d: 18≥15 -> S` |
 | `<` | Falls short of the target | `d: 8<14 -> F` |
+| `≤` | Equal to or under the target (roll-under systems) | `d: d20=8 ≤ 12 -> S` |
 
 Write the comparison so it is true, and put `S` (Success) or `F` (Fail) after `->`, as in core Lonelog.
 
@@ -690,6 +691,8 @@ When a tag holds values across distinct types, group them with category prefixes
 ```
 
 Categories are freeform — use labels that fit your system (e.g., `role:`, `condition:`, `stat:`).
+
+If the entries are long, repeat the category inside the same tag instead of using commas; the entries form one list. A comma always separates entries. A labelled number is the same number with or without a category: after `[PC:Kael|stat:HP 23]`, `[PC:Kael|HP-3]` lowers HP to 20.
 
 #### 4.1.11 Multi-Line Tags
 
@@ -1777,6 +1780,7 @@ d: CON save d20+1=14 vs DC 10 (damage taken) -> Success
 
 - `≥` or `>=` — Meets/beats target
 - `<` — Falls short of target
+- `≤` — Equal to or under the target (roll-under systems)
 - `vs` — Neutral comparison
 - `-> S` / `-> F` — Success / Fail
 - `+[…]` / `-[…]` before the dice — Roll context
@@ -1919,10 +1923,11 @@ Partylog's symbols were chosen for specific reasons:
 
 © 2025-2026 Roberto Bisceglie
 
-Partylog is forked from **Lonelog** v1.0.0 by Roberto Bisceglie and kept aligned with Lonelog v1.7.0. It shares Lonelog's core philosophy, tag system, and structural conventions, adapted for group TTRPG play.
+Partylog is forked from **Lonelog** v1.0.0 by Roberto Bisceglie and kept aligned with Lonelog v1.7.1. It shares Lonelog's core philosophy, tag system, and structural conventions, adapted for group TTRPG play.
 
 **Version History:**
 
+- v 1.1.1: A category repeated within one tag forms a list, and a labelled number is the same with or without a category (§4.1.10); `≤` listed for roll-under systems. Loot counts are `×N` values and counter changes have no space (`[Clock:Holt's Search+2]`). Aligned with Lonelog v1.7.1.
 - v 1.1.0: Round markers are `Rd#`, matching the Combat Add-on; initiative is an `(init: …)` note; HP changes are written as changes, not arithmetic. Aligned with Lonelog v1.7: `[Party:]` is named after the group (`[Party:Crew|Gold 150]`); group sizes are `×N` values, never part of the name; truthful comparisons with outcomes after `->`, roll context before the dice, accumulating tags with `old>new`, `[E:]` for events and `[Clock:]` for counters, `gen:` folded into `tbl:`, parallel storylines.
 - v 1.0.0: Public launch
 - v 0.5.0: Added Safety Tool Protocol (§4.5), Logical Tag Flow recommendation (§4.1), and clarified the Scribe's role as a diegetic observer (§1.5).

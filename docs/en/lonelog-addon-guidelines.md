@@ -2,10 +2,10 @@
 title: "Lonelog: Community Add-on Guidelines"
 subtitle: "How to Write Add-ons That Work with the Core"
 author: Roberto Bisceglie
-version: 1.2.0
+version: 1.2.1
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 ---
 
 # Lonelog Community Add-on Guidelines
@@ -296,5 +296,6 @@ Before publishing or sharing your add-on, verify:
 
 **Version History:**
 
+- v1.2.1: Aligned with Lonelog v1.7.1; no changes to the rules.
 - v1.2.0: Aligned with Lonelog v1.7: `tbl:` listed with the core symbols, new §1.3 on reserved syntax, updated checklist.
 - v1.1.0: Previous release

@@ -2,10 +2,10 @@
 title: "Lonelog: Combat Add-on"
 subtitle: "Optional Notation for Tactical Encounters"
 author: Roberto Bisceglie
-version: 1.2.0
+version: 1.2.1
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 requires: Core Notation (§3)
 ---
 
@@ -822,6 +822,7 @@ Written to address clarifications raised by u/Electorcountdonut, built upon exam
 
 **Version History:**
 
+- v 1.2.1: A group and its former members are separate elements (§3.2); several rolls on one line each get their own total. Aligned with Lonelog v1.7.1.
 - v 1.2.0: Damage gets its own `d: Damage` line; tags record HP changes, totals only in snapshots; in compact form the target is in the action text; `[COMBAT]` always closes; one name per foe. Aligned with Lonelog v1.7: range is a `pos:` category (or `zone:`), so movement replaces the old position; roll context before the dice, truthful comparisons with outcomes after `->`, named `[PC:]` tags, `[Track:]` instead of a counted `[E:]`, movement written `[Far>Close]` to match core's `old>new`. Group sizes are `×N` values instead of part of the name. Ironsworn example uses the standard `d:` line. `!` is Partylog's GM-event symbol, not a foe-action symbol.
 - v 1.1.0: Round markers changed from `R#` to `Rd#` to avoid collision with `[R:]` room tags in the Dungeon Crawling Add-on
 - v 1.0.0: First version

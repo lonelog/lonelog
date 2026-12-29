@@ -2,10 +2,10 @@
 title: "Lonelog: Dice Notation Add-on"
 subtitle: "A Standard Grammar for Recording Dice Expressions"
 author: Roberto Bisceglie
-version: 1.1.0
+version: 1.1.1
 license: CC BY-SA 4.0
 lang: en
-parent: Lonelog v1.7.0
+parent: Lonelog v1.7.1
 requires: Core Notation (§3)
 ---
 
@@ -825,6 +825,7 @@ The dice notation grammar and the reference in the appendix are adapted from the
 
 **Version History:**
 
+- v1.1.1: Aligned with Lonelog v1.7.1; no changes to the notation.
 - v1.1.0: The complete grammar moves to an appendix; the space before a result's `=` applies to every expression with a compare point; Savage Worlds example corrected (trait die and Wild Die, keep the higher). Aligned with Lonelog v1.7. Individual results go in brackets directly after the expression; roll context goes before it. `#` and `[ ... ]` descriptions are not used in Lonelog logs. Example fixes.
 - v1.0.0: Initial release
 
