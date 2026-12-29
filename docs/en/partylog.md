@@ -652,7 +652,7 @@ Group play often results in "party loot" that hasn't been claimed by a specific 
 ```
 ! The party finds a hidden coffer
 => [Loot: Ancient Silver Ring | unassigned]
-=> [Loot: Potion of Healing x2]
+=> [Loot: Potion of Healing | ×2]
 
 ... later ...
 
@@ -1114,7 +1114,7 @@ Events that happen *between* sessions — off-camera travel, recovery, world cha
 ```
 [PC:Mira|HP 34/34|-bandaged]                        (fully healed)
 [Party:Crew|Rations-7]                                    (seven days' travel)
-[Clock:Holt's Search +2]                             (time passes)
+[Clock:Holt's Search+2]                             (time passes)
 [Faction:City Watch|standing:neutral>suspicious]
 (note: off-camera — narrated summary, no active play)
 ```
@@ -1126,7 +1126,7 @@ Events that happen *between* sessions — off-camera travel, recovery, world cha
 === Interlude: One week, coast road ===
 [PC:Mira|-bandaged|HP full]
 [Party:Crew|Rations-7]
-[Clock:Holt's Search +2]
+[Clock:Holt's Search+2]
 [Faction:City Watch|neutral>suspicious]
 ```
 
@@ -1699,7 +1699,7 @@ d: d20+6=18 vs AC 15 (Kael) -> Hit, 2d8+4=14 dmg
 ```
 @(Kael) Sneak past the guards
 d: 4 Base + 2 Skill = 3,5,6,1,4,6 -> 2 successes (6s)
-=> [PC:Kael|Gear -1 (rolled 1)]
+=> [PC:Kael|Gear-1] (note: rolled 1)
 ```
 
 #### Fate / Fudge

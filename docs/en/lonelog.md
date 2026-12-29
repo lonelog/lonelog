@@ -261,9 +261,10 @@ When the comparison is the point, you can write it with operators instead of `vs
 |----------|---------|---------|
 | `≥` or `>=` | meets or beats the target | `d: 5≥4 -> Success` |
 | `<` | falls short of the target | `d: 2<4 -> Fail` |
+| `≤` or `<=` | rolls equal to or under the target, in roll-under systems | `d: d20=8 ≤ 12 -> Success` |
 | `vs` | neutral: "against"; the outcome says who won | `d: 5 vs TN 4 -> Success` |
 
-Write the comparison so it is true: `4≥5` is never a way of writing "4 against 5". Roll-under systems do the same: `d: d20=8 ≤ 12 -> Success`.
+Write the comparison so it is true: `4≥5` is never a way of writing "4 against 5".
 
 The outcome can be abbreviated to `S` (Success) or `F` (Fail). The abbreviation still goes after `->`:
 
@@ -419,8 +420,8 @@ Every tag has a name after the type prefix, player characters included: `[PC:Ale
 **Tags accumulate.** A later tag adds to what's already known about the element; you never need to restate everything. Four rules cover every change:
 
 1. **Plain values add up.** Use `-value` to remove one and `old>new` to replace one.
-2. **A category holds one state.** A value written as `category:value` (§4.1.7) replaces whatever that category held before. Use it for anything that can only be one thing at a time: a status, a position, a mood.
-3. **Numbers are set or adjusted.** `HP 6` sets a value; `HP-2` or `HP+3` adjusts it.
+2. **A category holds one state.** A value written as `category:value` (§4.1.7) replaces whatever that category held in earlier tags. Use it for anything that can only be one thing at a time: a status, a position, a mood.
+3. **Numbers are set or adjusted.** `HP 6` sets a value; `HP-2` or `HP+3` adjusts it. The sign touches the name when you adjust; with a space, as in `ATK +3` or `Morale -1`, the signed number is the value itself.
 4. **Counts are numbers too.** `×12` is a count: a new count replaces the old one, and `×-1` or `×+2` adjusts it.
 
 - `[N:Jonah|friendly|injured]` — Establishes Jonah as friendly and injured
@@ -542,11 +543,13 @@ Categories are freeform — use whatever labels your game's vocabulary provides.
 
 A category holds one state: writing it again replaces what it held (§4.1). `[N:Jonah|status:captured]` means Jonah is now captured and no longer injured. When a category holds a list, rewrite the list, or add and remove single entries with `+` and `-` inside it:
 
-```
-[PC:Jonah|trait:friendly,curious]
-[PC:Jonah|trait:+reckless]         friendly, curious, reckless
-[PC:Jonah|trait:-curious]          friendly, reckless
-```
+- `[PC:Jonah|trait:friendly,curious]` — Jonah is friendly and curious
+- `[PC:Jonah|trait:+reckless]` — Friendly, curious and reckless
+- `[PC:Jonah|trait:-curious]` — Friendly and reckless
+
+If the entries are long, repeat the category **inside the same tag** instead of using commas. The entries form one list: `[Scenario:Raid|rule:Night fight|rule:Reinforcements on 6+]` has two rules. A comma always separates entries, so don't use one inside an entry.
+
+A labelled number is the same number with or without a category. After `[PC:Jonah|stat:HP 8, Stress 2]`, write `[PC:Jonah|HP-2]` to lower HP to 6; Stress stays at 2.
 
 #### 4.1.8 Multi-Line Tags
 
@@ -632,12 +635,10 @@ Progress tracking gives you a visual way to see these accumulating forces. Three
 
 **Advancing them:** progress tags carry their counter right after the name. Write the new value, or the change:
 
-```
-[Clock:Suspicion 3/6]     sets it to 3 of 6
-[Clock:Suspicion+1]       advances it by one
-[Track:Escape+2]          two steps of progress
-[Timer:Dawn-1]            one step closer to zero
-```
+- `[Clock:Suspicion 3/6]` — Sets it to 3 of 6
+- `[Clock:Suspicion+1]` — Advances it by one
+- `[Track:Escape+2]` — Two steps of progress
+- `[Timer:Dawn-1]` — One step closer to zero
 
 You don't need to track everything numerically. Only use these when the accumulation matters to your story and you want a concrete way to measure it.
 
@@ -1036,6 +1037,8 @@ Like campaign headers, digital and analog formats handle sessions differently. C
 [Recap]       First session, introducing Alex and the mystery.
 [Goals]       Set up the central mystery, establish the lighthouse.
 ```
+
+For a short header, put the date and duration on one line instead, as in §2.4: `Date: 2025-09-03 | Duration: 1h30`. Both forms are valid.
 
 **Optional fields:**
 
@@ -2067,6 +2070,7 @@ Standard form puts each element on its own line. Compact form chains them on one
 |----------|---------|
 | `≥` or `>=` | Meets or beats the target |
 | `<` | Falls short of the target |
+| `≤` or `<=` | Equal to or under the target (roll-under systems) |
 | `vs` | Neutral "against" |
 | `-> S` / `-> F` | Success / Fail |
 | `+[…]` / `-[…]` before the dice | Roll context: what helps, what hinders |
@@ -2225,12 +2229,12 @@ This appendix restates the rules of Lonelog in compact, normative form, for peop
 
 #### D.1 Lines
 
-1. A log is a sequence of lines. In digital Markdown files, notation lines SHOULD sit inside fenced code blocks.
+1. A log is a sequence of lines. In digital Markdown files, notation lines SHOULD sit inside fenced code blocks. A fence MAY carry the label `lonelog`, so that tools can recognize the block.
 2. A **core element** is a line, or part of a line, introduced by one of: `@`, `@(…)`, `?`, `d:`, `tbl:`, `->`, `=>`.
 3. In **standard form**, each core element starts a line. In **compact form**, several elements MAY share a line; each symbol MUST then be preceded by whitespace, and the whitespace after it MAY be omitted.
 4. `->` marks an outcome and nothing else: it appears after `d:` or `tbl:`, under a `tbl:` line, or at the start of an answer. It MUST NOT be used as an arrow in prose, tags or action text; inside a tag, a change is written `old>new`.
 5. Indentation carries no meaning, except under a `tbl:` line, where indented lines are that table's entries or result axes.
-6. Any other line is prose, dialogue, a tag line, a scene or session header, or a meta note.
+6. Any other line is prose, dialogue, a tag line, a scene or session header, or a meta note. An element SHOULD stay on one line. When a prose line directly follows an `@`, `?` or `=>` line or a line of dialogue, tools MAY read it as the rest of that line.
 
 #### D.2 Actions and questions
 
@@ -2241,9 +2245,9 @@ This appendix restates the rules of Lonelog in compact, normative form, for peop
 #### D.3 Resolutions
 
 1. `d:` records a roll or rule that gives a **verdict**: success or failure, yes or no, or a degree of either. Its outcome MUST follow `->` on the same line, unless the total is itself the result (for example, a generated stat).
-2. A `d:` line SHOULD follow the order `[Label] <dice>[+mod]=<total> [vs <target>] -> <outcome>`. Every part except `d:` and the outcome MAY be omitted. Dice expressions follow the Dice Notation Add-on where more than `NdS±N` is needed; individual die results MAY follow the expression in brackets, before `=`.
+2. A `d:` line SHOULD follow the order `[Label] <dice>[+mod]=<total> [vs <target>] -> <outcome>`. Every part except `d:` and the outcome MAY be omitted. Dice expressions follow the Dice Notation Add-on where more than `NdS±N` is needed; individual die results MAY follow the expression in brackets, before `=`. Several rolls on one line are separated by commas, each with its own expression and total (`d20+2=15, d20+2=9`).
 3. Roll context MAY appear before the dice expression as `+[…]` (what helps) and `-[…]` (what hinders). Brackets after the dice expression are reserved for individual die results.
-4. Comparison operators MUST state a true comparison: `≥`/`>=` for meeting or beating a target, `<` for falling short. `vs` is neutral.
+4. Comparison operators MUST state a true comparison: `≥`/`>=` for meeting or beating a target, `<` for falling short, `≤`/`<=` for rolling equal to or under a target. `vs` is neutral.
 5. `tbl:` records a random result that gives **content**. A `tbl:` line with `->` is a result; a `tbl:` line without `->` is a table definition. The roll on a `tbl:` result MAY be omitted.
 6. `->` on its own line records an oracle answer. A parenthesis directly after the answer, without a label, is a roll reference.
 7. The answer codes `Y`, `N`, `Ya`, `Yb`, `Na`, `Nb`, `Yx`, `Nx` MAY replace the written answer.
@@ -2256,8 +2260,8 @@ This appendix restates the rules of Lonelog in compact, normative form, for peop
 
 1. A tag has the form `[Type:Name|value|value…]`. `Name` MUST be present for every type.
 2. A value MAY be grouped as `category:v,v`.
-3. A tag MAY span several lines: `[Type:Name` on the first line, one `| value` per following line, and `]` on its own line.
-4. Tags **accumulate**: a later tag for the same element adds its values to those already known. `-value` removes a value. `old>new` (or `old→new`) replaces one. A value written as `category:value` replaces whatever that category held; `category:+v` and `category:-v` add or remove one entry in it. A number written as `Stat N` sets it; `Stat+N` and `Stat-N` adjust it. A count is written `×N`, is set by a new `×N` and adjusted by `×+N` or `×-N`. Counts MUST NOT be part of the name.
+3. A tag MAY span several lines: `[Type:Name` on the first line, one `| value` per following line, and `]` on its own line. In the analog form, the continuation lines are indented without a leading `|`, each line starts a new value, and `]` closes the last line.
+4. Tags **accumulate**: a later tag for the same element adds its values to those already known. `-value` removes a value. `old>new` (or `old→new`) replaces one. A value written as `category:value` replaces whatever that category held in earlier tags; a category repeated within one tag forms a list. A comma always separates entries; `category:+v` and `category:-v` add or remove one entry in it. A number written as `Stat N` sets it; `Stat+N` and `Stat-N`, with no space before the sign, adjust it; `Stat +N` and `Stat -N` set a signed value. A labelled number is the same number with or without a category (`stat:HP 8`, `HP 8`). A count is written `×N`, is set by a new `×N` and adjusted by `×+N` or `×-N`. Counts MUST NOT be part of the name.
 5. `[#Type:Name]` refers to an element defined earlier and changes nothing.
 6. Core types are `PC`, `N`, `L`, `Thread`, `E`, `Clock`, `Track` and `Timer`. `Clock` and `Track` take `X/Y` after the name; `Timer` takes `X`; `E` takes no counter. A progress counter is set by restating it and adjusted with `+N` or `-N` after the name (`[Clock:Alert+1]`). A thread holds one state, changed with `old>new`. Add-ons MAY define further types.
 7. Values are identified by what they are, not by their position: a labelled number (`HP 6`), a count (`×12`), a category (`status:cleared`) or a plain value. Add-on tags SHOULD NOT depend on the order of their values.
@@ -2277,7 +2281,7 @@ This appendix restates the rules of Lonelog in compact, normative form, for peop
 
 #### D.8 Compatibility
 
-1. A log valid under any earlier 1.x version remains valid. Deprecated forms (Appendix E.3) MUST be read with their current meaning.
+1. A log valid under any earlier 1.x version remains valid. Deprecated forms (Appendix E.3) MUST be read with their current meaning, except where E.3 says that only a human reader can tell.
 2. Add-ons MUST NOT redefine the core symbols in D.1.
 
 ### E. History and Migration
@@ -2315,7 +2319,7 @@ These forms appear in logs written for earlier versions. They remain valid and k
 
 | Deprecated | Current form | Since |
 |------------|--------------|-------|
-| `d: 2≤4 -> Fail` (≤ meaning failure) | `d: 2<4 -> Fail` | v1.7 |
+| `d: 2≤4 -> Fail` (≤ meaning failure; the outcome tells it apart from a roll-under success) | `d: 2<4 -> Fail` | v1.7 |
 | `d: 5≥4 S` (flag without `->`) | `d: 5≥4 -> S` | v1.7 |
 | `d: Label 2d6 [tags] = 8` | `d: Label +[tags] 2d6=8` | v1.7 |
 | `[E:Name X/Y]` | `[Clock:Name X/Y]` | v1.7 |
@@ -2327,7 +2331,7 @@ These forms appear in logs written for earlier versions. They remain valid and k
 v1.7 also tightened how tags are written and updated. These older tag forms stay readable too:
 
 - `[N:Bandits×6]` — a count inside the name. Now: `[N:Bandits|×6]`, so the element keeps its name as the count changes.
-- A one-at-a-time state rewritten as a plain value, like `[N:Guard|alert]` followed by `[N:Guard|unconscious]`. Read the later value as replacing the earlier one. Now: `[N:Guard|status:unconscious]`, or `[N:Guard|alert>unconscious]`.
+- A one-at-a-time state rewritten as a plain value, like `[N:Guard|alert]` followed by `[N:Guard|unconscious]`. A person reads the later value as replacing the earlier one. A tool cannot tell this from two values that add up, so it MAY keep both. Now: `[N:Guard|status:unconscious]`, or `[N:Guard|alert>unconscious]`.
 - A thread restated with a new state, like `[Thread:Escape|Closed]`. Now: `[Thread:Escape|Open>Closed]`.
 - Arithmetic on the name, like `[Inv:Torch-1]` or `[Wealth:Gold+15]`. Now the change is a value: `[Inv:Torch|×-1]`, `[Wealth:Kael|Gold+15]`.
 - A tag with no name, like `[Wealth:Gold 45]` or `[Party:Gold 150]`. Now the name is the owner: `[Wealth:Kael|Gold 45]`, `[Party:Crew|Gold 150]`.

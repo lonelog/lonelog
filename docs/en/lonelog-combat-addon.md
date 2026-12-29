@@ -213,6 +213,8 @@ Split groups when they diverge in position or status:
 [F:Pirate 2|pos:Medium|crossbow]
 ```
 
+A group and its former members are separate elements. If only some members split off, lower the group's count too: `[F:Pirates|×-1] [F:Pirate 1|pos:Close|wounded]`.
+
 #### 3.3 Position and Movement
 
 Track range with the `pos:` category. Common range bands:
@@ -406,7 +408,7 @@ d: Damage 1d8+2=7 => [PC:Alex|HP-7]
 d: d20+3=12 vs AC 13 -> Miss
 
 @(Pirates) Crossbows at Jordan
-d: d20+2=15,9 vs AC 11 -> 1 Hit
+d: d20+2=15, d20+2=9 vs AC 11 -> 1 Hit, 1 Miss
 d: Damage 1d6=4 => [N:Jordan|HP-4]
 
 Rd2
@@ -527,7 +529,8 @@ N (Jordan): "Then we'd better be ready."
 ```
 S7 *Guard room* [COMBAT]
 [PC:Alex|HP 10|pos:Engaged] [Inv:Health Potion|×2]
-[F:Guards|×2|HP 5 each|pos:Close|armed]
+[F:Guard 1|HP 5|pos:Close|armed]
+[F:Guard 2|HP 5|pos:Close|armed]
 
 Rd1
 @ Strike Guard 1

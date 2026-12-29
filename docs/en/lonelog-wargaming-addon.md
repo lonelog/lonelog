@@ -379,7 +379,7 @@ Scenarios give battles their stakes and structure: objectives, turn limits, depl
 - `Name` — scenario title or identifier
 - `goal:` — victory condition
 - `turns N` — turn limit, if applicable
-- `rule:` — weather, night, terrain effects, or other modifiers (optional; one `rule:` per modifier)
+- `rule:` — weather, night, terrain effects, or other modifiers (optional; one `rule:` per modifier; repeated in one tag, they form a list, core §4.1.7)
 
 Fields can come in any order.
 
@@ -397,8 +397,8 @@ Fields can come in any order.
 [Scenario:Raid on the Mill
   | goal: Destroy the mill (requires 1 turn adjacent) OR steal 2+ supply crates
   | turns 7
-  | rule: Night fight, shooting -1 TN beyond 12"
-  | rule: Reinforcements, defender rolls d6 each turn, arrive on 6+
+  | rule: Night fight: shooting -1 TN beyond 12"
+  | rule: Reinforcements: defender rolls d6 each turn and they arrive on 6+
 ]
 ```
 
@@ -435,7 +435,7 @@ Use `[CAMPAIGN]` blocks at session boundaries — once at the start of a session
 - `[Force:]` tags for named forces
 - `[Unit:]` tags for units with experience or persistent state
 - `[N:]` or `[PC:]` tags for named heroes, leaders, or pilots
-- `[Wealth:]` for treasury, named after the force: `[Wealth:Reiklanders|Gold 50gc]` (delegates to Resource Tracking Add-on)
+- `[Wealth:]` for treasury, named after the force: `[Wealth:Reiklanders|Gold 50]` (delegates to Resource Tracking Add-on)
 - Post-battle rolls and their results (injury tables, experience gains, reinforcement rolls)
 
 **Analog format:**
@@ -455,11 +455,11 @@ For games like Mordheim, Frostgrave, or Rangers of Shadow Deep, the warband is t
 ```
 [CAMPAIGN]
 [Force:Reiklanders|leader:Captain Streng|units 5|status:Active]
-[N:Captain Streng|sword+pistol|WS4|Ld8|6 XP|Fresh]
-[N:Champion Aldric|halberd|WS3|Ld7|3 XP|Fresh]
+[N:Captain Streng|sword+pistol|WS4|Ld8|XP 6|Fresh]
+[N:Champion Aldric|halberd|WS3|Ld7|XP 3|Fresh]
 [Unit:Swordsmen|×3|Exp 0|status:Fresh]
 [Unit:Marksmen|×2|Exp 2|Marksman skill]
-[Wealth:Reiklanders|Gold 50gc]
+[Wealth:Reiklanders|Gold 50]
 [/CAMPAIGN]
 ```
 
@@ -468,12 +468,12 @@ For games like Mordheim, Frostgrave, or Rangers of Shadow Deep, the warband is t
 ```
 [CAMPAIGN]
 tbl: Serious Injury Streng d66=22 -> Leg Wound: -1 Movement
-[N:Captain Streng|Leg Wound|M-1|7 XP]
-[N:Champion Aldric|4 XP]
+[N:Captain Streng|Leg Wound|M-1|XP 7]
+[N:Champion Aldric|XP 4]
 tbl: Advance Aldric 2d6=4 -> New skill: Step Aside
-[N:Champion Aldric|Step Aside|4 XP]
+[N:Champion Aldric|Step Aside|XP 4]
 tbl: Exploration 3d6=7 -> 2 wyrdstone shards
-=> I sell both shards. [Wealth:Reiklanders|Gold+35gc]
+=> I sell both shards. [Wealth:Reiklanders|Gold+35]
 [Thread:The Haunted Quarter|Open]
 (note: Aldric spotted something in the ruins)
 [/CAMPAIGN]
@@ -482,8 +482,8 @@ tbl: Exploration 3d6=7 -> 2 wyrdstone shards
 **Permanent injuries** use the `[N:]` tag's free fields:
 
 ```
-[N:Captain Streng|Old Battle Wound|-1 WS|8 XP]
-[N:Sergeant Voss|Lost Eye|Shooting -1|2 XP]
+[N:Captain Streng|Old Battle Wound|WS-1|XP 8]
+[N:Sergeant Voss|Lost Eye|Shooting-1|XP 2]
 ```
 
 **Hired swords and specialists** use `[Unit:]` with a count of `×1`:
@@ -569,7 +569,7 @@ Record the hit with `d:`, the hit location with `tbl:`, and the armor reduction 
 @ Atlas fires its AC/20 at the Summoner
 d: Gunnery 2d6=9 vs TN 7 -> Hit
 tbl: Location 2d6=7 -> CT
-=> 20 damage. [Unit:Summoner|Armor CT22>2/RT18/LT18|status:Steady]
+=> 20 damage. [Unit:Summoner Prime|Armor CT22>2/RT18/LT18|status:Steady]
 ```
 
 Or if internal structure is breached:
@@ -592,23 +592,23 @@ Heat is a stat field on the `[Unit:]` tag, updated each turn:
 
 Tn1 Shoot:
 @ Atlas fires AC/20 at Summoner
-=> [Unit:Atlas|Heat+7]
+=> [Unit:Atlas AS7-D|Heat+7]
 @(Summoner) ER PPC return fire
-=> [Unit:Summoner|Heat+15]
+=> [Unit:Summoner Prime|Heat+15]
 
 Tn1 Heat:
 @ Atlas's 20 heat sinks shed all of it
-=> [Unit:Atlas|Heat 0]
+=> [Unit:Atlas AS7-D|Heat 0]
 @(Summoner) Its heat sinks shed most of it
-=> [Unit:Summoner|Heat 5]
+=> [Unit:Summoner Prime|Heat 5]
 ```
 
 **Heat effects** come from your system's heat scale; look them up there rather than in the log. Record the effect that applies as a status:
 
 ```
-=> [Unit:Summoner|Heat 18|status:shutdown risk]
+=> [Unit:Summoner Prime|Heat 18|status:shutdown risk]
 d: Shutdown avoid 2d6=5 vs 6 -> Fail
-=> [Unit:Summoner|status:shutdown]
+=> [Unit:Summoner Prime|status:shutdown]
 ```
 
 ### Simplified vehicle tracking
@@ -625,7 +625,7 @@ Or use an abstract damage track:
 
 ```
 [Unit:Tank|damage:Intact|Morale N/A|status:Fresh]
-=> [Unit:Tank|damage:Damaged|Move -2]
+=> [Unit:Tank|damage:Damaged|Move-2]
 => [Unit:Tank|damage:Critical|movement halved, weapon offline]
 => [Unit:Tank|destroyed]
 ```
@@ -654,7 +654,7 @@ Some wargames include personal-scale duels within a unit-scale battle — Mordhe
 [Scenario:Wyrdstone Hunt|goal:Collect 3 shards|turns 6]
 [Unit:Swordsmen|×3|Morale 7|status:Fresh]
 [N:Captain Streng|WS4|Ld8|sword+pistol|Fresh]
-[Unit:Skaven Night Runners|×6|Morale 5|status:Fresh]
+[Unit:Night Runners|×6|Morale 5|status:Fresh]
 [N:Skaven Assassin|WS5|hidden]
 
 Tn1
@@ -668,17 +668,17 @@ Tn2
 
 Rd1
 @ Streng parries, counterattack
-d: WS4 vs WS5 2d6=8 -> Hit
-d: Wound Str3 vs T3 1d6=5 -> Wound
+d: WS4 2d6=8 vs WS5 -> Hit
+d: Wound Str3 1d6=5 vs T3 -> Wound
 => [F:Skaven Assassin|HP-1|wounded]
 
 @(Skaven Assassin) Two attacks
-d: WS5 vs WS4 2d6=7 -> 1 hit
-d: Wound Str4 vs T4 1d6=3 -> No wound
+d: WS5 2d6=7 vs WS4 -> 1 hit
+d: Wound Str4 1d6=3 vs T4 -> No wound
 
 Rd2
 @ Press the advantage
-d: WS4 vs WS5 2d6=10 -> Hit
+d: WS4 2d6=10 vs WS5 -> Hit
 => [F:Skaven Assassin|knocked down]
 [/COMBAT]
 => [N:Skaven Assassin|fled]
@@ -693,7 +693,7 @@ d: Charge 2d6+1=9 vs TN 7 -> Hit
 
 Use the Resource Tracking Add-on for treasury, supplies, and ammunition — anything that flows in and out across sessions.
 
-- Warband treasury — `[Wealth:Warband|Gold 45gc]`
+- Warband treasury — `[Wealth:Warband|Gold 45]`
 - Campaign supplies — `[Inv:Rations — 8]`
 - Ammo for special weapons — `[Inv:Blackpowder — 3]`
 - Repair parts (Battletech) — `[Inv:CT Armor Pack — 2]`
@@ -739,12 +739,12 @@ Mordheim uses a small warband (~10–15 models) in skirmish scenarios through a 
 ```
 [CAMPAIGN]
 [Force:Reiklanders|leader:Captain Streng|units 5|XP 16]
-[N:Captain Streng|WS4|BS3|S3|T3|W1|I4|A2|Ld8|6 XP|Fresh]
-[N:Champion Aldric|WS3|BS3|S3|T3|W1|I3|A1|Ld7|Step Aside|4 XP|Fresh]
+[N:Captain Streng|WS4|BS3|S3|T3|W1|I4|A2|Ld8|XP 6|Fresh]
+[N:Champion Aldric|WS3|BS3|S3|T3|W1|I3|A1|Ld7|Step Aside|XP 4|Fresh]
 [Unit:Swordsmen|×3|Exp 0|status:Fresh]
 [Unit:Marksmen|×2|Exp 2|Marksman skill|status:Fresh]
 [Unit:Dwarf Slayer|×1|Exp 3|Fearless|status:Fresh]
-[Wealth:Reiklanders|Gold 85gc]
+[Wealth:Reiklanders|Gold 85]
 [/CAMPAIGN]
 
 ### S1 *The Merchant Quarter — wyrdstone hunt*
@@ -754,7 +754,7 @@ Mordheim uses a small warband (~10–15 models) in skirmish scenarios through a 
 [Force:Skaven|leader:Grey Seer (hidden)|units 3]
 [Unit:Night Runners|×6|Morale 5|status:Fresh|pos:east deployment]
 [Unit:Clanrats|×4|Morale 4|status:Fresh|pos:east deployment]
-[N:Skaven Grey Seer|WS3|magic|hidden]
+[N:Grey Seer|WS3|magic|hidden]
 
 Tn1
 @ Advance Swordsmen to center ruins
@@ -765,7 +765,7 @@ Tn1
 Tn2
 @ Marksmen fire on Night Runners
 d: Hit BS3 d6=5 vs 4+ -> Hit
-d: Wound S3 vs T3 d6=4 vs 4+ -> Wound
+d: Wound S3/T3 d6=4 vs 4+ -> Wound
 d: Injury d6=6 -> Out of action
 => [Unit:Night Runners|×5|Morale 5|status:Steady]
 
@@ -774,14 +774,14 @@ d: Injury d6=6 -> Out of action
 
 @(Grey Seer) Reveals and casts Warp Lightning at Streng
 d: Cast Warp Lightning 2d6=9 vs 8 -> Success
-d: Wound S5 vs T3 d6=6 vs 2+ -> Wound
+d: Wound S5/T3 d6=6 vs 2+ -> Wound
 d: Injury d6=2 -> Knocked down
 => [N:Captain Streng|knocked down]
 
 Tn3
 @ Streng recovers, charges Grey Seer
-d: Hit WS4 vs WS3 d6=5 vs 3+ -> Hit
-d: Wound S3 vs T3 d6=4 vs 4+ -> Wound
+d: Hit WS4/WS3 d6=5 vs 3+ -> Hit
+d: Wound S3/T3 d6=4 vs 4+ -> Wound
 => [N:Grey Seer|W-1|wounded]
 
 @ Aldric charges Night Runners with Swordsmen
@@ -802,12 +802,12 @@ Tn4-6
 
 [CAMPAIGN]
 tbl: Serious Injury Streng d66=26 -> Chest Wound: -1 Toughness
-[N:Captain Streng|Chest Wound|T 3>2|7 XP]
-[N:Champion Aldric|5 XP]
+[N:Captain Streng|Chest Wound|T 3>2|XP 7]
+[N:Champion Aldric|XP 5]
 tbl: Advance Swordsmen 2d6=7 -> +1 WS
 [Unit:Swordsmen|×3|Exp 1|WS+1]
 tbl: Exploration 3d6=11 -> 2 wyrdstone shards
-=> I sell the two shards from exploration and the two from the battle. [Wealth:Reiklanders|Gold+38gc]
+=> I sell the two shards from exploration and the two from the battle. [Wealth:Reiklanders|Gold+38]
 [Thread:The Merchant Quarter|Skaven also hunting here|Open]
 [/CAMPAIGN]
 ```
@@ -859,7 +859,7 @@ Tn1 Shoot:
 d: Gunnery 2d6=9 vs TN 7 -> Hit
 tbl: Location 2d6=7 -> CT
 => 20 damage.
-=> [Unit:Summoner|Armor CT22>2/RT18/LT18|Heat 0|status:Steady]
+=> [Unit:Summoner Prime|Armor CT22>2/RT18/LT18|Heat 0|status:Steady]
 
 @(Summoner) ER PPC at Atlas
 d: Gunnery 2d6=5 vs TN 6 -> Miss
@@ -875,13 +875,13 @@ tbl: Location 2d6=7 -> CT
 d: Gunnery 2d6=8, 2d6=6 vs TN 7 -> 1 hit, 1 miss
 tbl: Cluster 2d6=7 -> 6 missiles
 tbl: Location 2d6=9 -> RT
-=> [Unit:Marauder|Armor CT22/RT12/LT18|Heat 0|status:Steady]
+=> [Unit:Marauder MAD-3R|Armor CT22/RT12/LT18|Heat 0|status:Steady]
 
 Tn1 Heat:
 @ Atlas's heat sinks shed the 7 from the AC/20
-=> [Unit:Atlas|Heat 0]
+=> [Unit:Atlas AS7-D|Heat 0]
 @(Summoner) Its heat sinks shed most of the 15 from the ER PPC
-=> [Unit:Summoner|Heat 5]
+=> [Unit:Summoner Prime|Heat 5]
 
 Tn2 Move:
 @ Wolverine exits south edge — breakthrough objective 1/2
@@ -913,7 +913,7 @@ Frostgrave uses a wizard, an apprentice and a handful of soldiers, with scenario
 [N:Apprentice Voss|Apprentice|Will +2|Health 12|Fresh]
 [Unit:Infantryman|×2|Exp 0|status:Fresh]
 [Unit:Thug|×2|Exp 0|status:Fresh]
-[Wealth:Sigilist Warband|Gold 200gc]
+[Wealth:Sigilist Warband|Gold 200]
 [/CAMPAIGN]
 
 ### S3 *Frozen ruins, midwinter*
@@ -951,7 +951,7 @@ tbl: Survival Thug A d20=3 -> Badly wounded, misses next game
 [Unit:Thug A|×1|injured|out next session]
 tbl: Treasure d20=7 -> 150gc
 tbl: Treasure d20=16 -> Scroll of Push
-[Wealth:Sigilist Warband|Gold+150gc]
+[Wealth:Sigilist Warband|Gold+150]
 [Inv:Scroll of Push|×1]
 [/CAMPAIGN]
 ```
@@ -1039,9 +1039,9 @@ tbl: Treasure d20=16 -> Scroll of Push
 **Do: Delegate financial tracking to the Resource Tracking Add-on**
 
 ```
-✔ [Wealth:Warband|Gold 50gc]
+✔ [Wealth:Warband|Gold 50]
   tbl: Income 2d6=9 -> 9gc
-  [Wealth:Warband|Gold+9gc]
+  [Wealth:Warband|Gold+9]
 ```
 
 **Don't: Invent a new wealth tag when one already exists**
@@ -1132,9 +1132,9 @@ tbl: Treasure d20=16 -> Scroll of Push
 ```
 [CAMPAIGN]
 [Force:Reiklanders|leader:Captain Streng|units 3|status:Active]
-[N:Captain Streng|WS4|Ld8|6 XP|Fresh]
+[N:Captain Streng|WS4|Ld8|XP 6|Fresh]
 [Unit:Swordsmen|×3|Exp 0|status:Fresh]
-[Wealth:Warband|Gold 50gc]
+[Wealth:Warband|Gold 50]
 [/CAMPAIGN]
 
 [BATTLE]
@@ -1146,15 +1146,15 @@ Tn1
 @ Streng advances to ruined altar
 @(Cultists) Move to intercept
 @(Cult Leader) Charges Streng
-d: WS4 vs WS4 2d6=9 -> Hit
+d: WS4 2d6=9 vs WS4 -> Hit
 => [N:Captain Streng|HP-1]
 
 Tn2
 @ Streng counterattacks
-d: WS4 vs WS4 2d6=11 -> Hit, +1 wound
+d: WS4 2d6=11 vs WS4 -> Hit, +1 wound
 => [N:Cult Leader|knocked down]
 @ Swordsmen charge cultist flank
-d: WS3 vs WS3 2d6=8 -> Hit, 2 kills
+d: WS3 2d6=8 vs WS3 -> Hit, 2 kills
 => [Unit:Cultists|×4|status:wavering]
 d: Morale 1d6=6 vs Ld 5 -> Broken
 => [Unit:Cultists|×4|status:broken|fleeing]
@@ -1164,9 +1164,9 @@ d: Morale 1d6=6 vs Ld 5 -> Broken
 
 [CAMPAIGN]
 tbl: Injury Streng 1d6=4 -> No lasting effect
-[N:Captain Streng|7 XP|Fresh]
+[N:Captain Streng|XP 7|Fresh]
 tbl: Income 1d6=5 -> 15gc from the idol
-[Wealth:Warband|Gold+15gc]
+[Wealth:Warband|Gold+15]
 [/CAMPAIGN]
 ```
 

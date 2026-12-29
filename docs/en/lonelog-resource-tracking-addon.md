@@ -506,6 +506,8 @@ Inv: Short Sword (sharpened), Shield (cracked)
 --- END RESOURCES ---
 ```
 
+Inside an analog `RESOURCES` block, `PC:`, `Wealth:` and `Inv:` are field labels, not dialogue. `Wealth:` and `Inv:` belong to the `PC:` above them.
+
 **When to use it:**
 
 - At the **end of a session** to freeze state
