@@ -1817,7 +1817,7 @@ These examples show the pattern: record what you rolled, compare it to what you 
 #### 9.1.1 Powered by the Apocalypse (PbtA)
 
 ```
-d: 2d6=9 -> Strong Hit (10+)
+d: 2d6=10 -> Strong Hit (10+)
 d: 2d6=7 -> Weak Hit (7-9)
 d: 2d6=4 -> Miss (6-)
 ```

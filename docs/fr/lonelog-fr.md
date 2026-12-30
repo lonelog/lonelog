@@ -1787,7 +1787,7 @@ Ces exemples montrent le modèle : enregistrez ce que vous avez lancé, comparez
 #### 9.1.1 Powered by the Apocalypse (PbtA)
 
 ```
-d: 2d6=9 -> Succès total (10+)
+d: 2d6=10 -> Succès total (10+)
 d: 2d6=7 -> Succès partiel (7-9)
 d: 2d6=4 -> Échec (6-)
 ```

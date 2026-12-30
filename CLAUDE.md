@@ -70,7 +70,7 @@ Each document renders next to its HTML page, in `_site/docs/<lang>/`: `<name>.pd
 ### Quarto Configuration
 
 - **`_quarto.yml`** - The website: render list (drafts excluded), navbar, one sidebar per language (`en`, `it`, `fr`; a page gets the sidebar that lists it), footer, and the HTML theme (`assets/custom.scss`, mirroring the Typst palette).
-- **`docs/<lang>/_metadata.yml`** - Applies to every document in that folder: HTML plus Typst, EPUB, ODT and GFM, the `pagebreak.lua` filter, the cover images (`docs/assets/`) and `font-paths: assets/fonts`. **The three copies are identical; keep them in sync.** Quarto ignores `metadata-files` there, and a page cannot switch off formats a `_metadata.yml` adds.
+- **`docs/<lang>/_metadata.yml`** - Applies to every document in that folder: HTML plus Typst, EPUB, ODT and GFM, the `pagebreak.lua` filter, the cover images (`docs/assets/`) and `font-paths: /assets/fonts` (the leading `/` means the project root; a relative path is silently ignored). **The three copies are identical; keep them in sync.** Quarto ignores `metadata-files` there, and a page cannot switch off formats a `_metadata.yml` adds.
 - **`assets/format-links-top.html`** - Moves each page's download links to the top of the right sidebar and relabels "Typst" as "PDF".
 - **Fonts**: `assets/fonts/` holds static Montserrat and Lora (OFL), so PDFs look the same locally and in CI. Code uses Consolas where installed, otherwise DejaVu Sans Mono (bundled with Typst).
 - **Adding a document**: put it in `docs/<lang>/`, add it to that language's sidebar in `_quarto.yml` (and to the navbar Add-ons menu if it's an English add-on), and to `.github/itch-targets.json` if it goes to itch.io.

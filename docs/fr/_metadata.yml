@@ -22,7 +22,7 @@ format:
     fontsize: 11pt
     tbl-colwidths: auto
     font-paths:
-      - ../../assets/fonts
+      - /assets/fonts
     template-partials:
       - ../../_extensions/typst-show.typ
     include-in-header:
