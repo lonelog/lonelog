@@ -1674,7 +1674,7 @@ The core symbols work with any TTRPG. Only the resolution details change based o
 
 ```
 @(Kael) Read a Tense Situation
-d: 2d6+Sharp=9 -> Strong Hit (10+)
+d: 2d6+Sharp=10 -> Strong Hit (10+)
 d: 2d6+Cool=7 -> Weak Hit (7-9)
 d: 2d6+Hot=4 -> Miss (6-)
 ```
