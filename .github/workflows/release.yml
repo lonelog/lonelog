@@ -10,7 +10,9 @@ name: Release
 # secret BUTLER_API_KEY (an API key of the lonelog itch.io account, from
 # https://itch.io/user/settings/api-keys). What goes to which itch page is
 # listed in .github/itch-targets.json; it can include files the GitHub
-# Release leaves out (other languages, Partylog).
+# Release leaves out (other languages, Partylog). The version shown on itch.io
+# is the one in each document's front matter, not the tag: add-ons and Partylog
+# have their own version numbers.
 
 on:
   push:
@@ -21,6 +23,10 @@ on:
       tag:
         description: "Existing tag to (re)build, e.g. v1.7.0"
         required: true
+      itch_only:
+        description: "Only push to itch.io; leave the GitHub Release as it is"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,18 +40,12 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
 
       - uses: ./.github/actions/render
-
-      - id: version
-        name: Version number from the tag
-        run: echo "version=$(echo "$TAG" | sed -E 's/^v\.?//')" >> "$GITHUB_OUTPUT"
 
       - name: Collect downloads
         run: |
@@ -81,6 +81,7 @@ jobs:
             _site/docs/*/*.odt
 
   release:
+    if: ${{ !inputs.itch_only }}
     needs: build
     runs-on: ubuntu-latest
     steps:
@@ -108,10 +109,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.TAG }}
-          sparse-checkout: .github/itch-targets.json
+          sparse-checkout: |
+            .github/itch-targets.json
+            docs/*/*.md
           sparse-checkout-cone-mode: false
       - id: read
-        run: echo "matrix=$(jq -c '[.[] | select(.enabled)]' .github/itch-targets.json)" >> "$GITHUB_OUTPUT"
+        name: Read the targets and each document's own version
+        run: |
+          set -euo pipefail
+          matrix='[]'
+          while read -r target; do
+            src="docs/$(jq -r '.lang + "/" + (.file | sub("\\.[^.]+$"; ""))' <<< "$target").md"
+            version=$(awk 'NR > 1 && /^---/ { exit } $1 == "version:" { gsub(/["\047\r]/, "", $2); print $2; exit }' "$src")
+            [ -n "$version" ] || { echo "::error::no version in the front matter of $src"; exit 1; }
+            echo "$src: $version"
+            matrix=$(jq -c --argjson t "$target" --arg v "$version" '. + [$t + {version: $v}]' <<< "$matrix")
+          done < <(jq -c '.[] | select(.enabled)' .github/itch-targets.json)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   itch:
     needs: [build, itch-targets]
@@ -141,4 +155,4 @@ jobs:
           src="rendered/${{ matrix.target.lang }}/${{ matrix.target.file }}"
           test -f "$src" || { echo "::error::$src was not rendered"; exit 1; }
           butler push "$src" "${{ matrix.target.game }}:${{ matrix.target.channel }}" \
-            --userversion "${{ needs.build.outputs.version }}"
+            --userversion "${{ matrix.target.version }}"
