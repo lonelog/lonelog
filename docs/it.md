@@ -34,7 +34,7 @@ d: Lancio di dadi/meccaniche
 ```
 S1 *Vicolo buio, mezzanotte*
 @ Sgattaiolare oltre la guardia
-d: Stealth 4 vs TN 5 -> Fallimento
+d: Furtività 4 vs CD 5 -> Fallimento
 => La guardia mi avvista e grida l'allarme
 
 ? Arrivano i rinforzi? (Probabile)
@@ -83,8 +83,15 @@ I log di sessioni reali che utilizzano Lonelog sono preziosi per dimostrare la n
 
 ## Cronologia delle Versioni
 
-- **v1.3.0** (Attuale) - Ecosistema add-on e notazione espansa
-- **v1.1.0** - Licenze e definizioni in linea
+- **v1.7.1** (Attuale) - Chiarimenti: categorie ripetute, virgole e numeri con etichetta nei tag, `≤` per i sistemi roll-under, forme analogiche, più tiri su una riga
+- **v1.7.0** - Versione di consolidamento: `d:` dà un verdetto e `tbl:` dà un contenuto (`gen:` confluisce in `tbl:`), confronti veritieri, tag che si accumulano, `[E:]` per gli eventi, linee narrative parallele, etichette per le meta note e retcon, appendice con la sintesi della specifica
+- **v1.6.0** - Guida/Assistenza `@(A > B)` e Azione congiunta `@(A+B)`
+- **v1.5.0** - `d:` è la notazione preferita per i tiri di dado dell'oracolo; chiarito quando usare `d:`, `tbl:` e `gen:` per la risoluzione dell'oracolo
+- **v1.4.1** - Chiarito che i rientri sono opzionali: un aiuto alla lettura, non una struttura
+- **v1.4.0** - Convenzione `@(Nome)` per il gioco con più PG e con compagni, promossa dal Combat Add-on
+- **v1.3.0** - Categorie di tag, tag multi-riga e contesto del tiro all'interno di `d:`
+- **v1.2.0** - Introdotto l'ecosistema degli add-on
+- **v1.1.0** - Chiarimento sulla licenza; definizioni di tabelle inline, set di opzioni filtrate, blocchi di risultati multi-riga
 - **v1.0.0** - Rinominato da "Solo TTRPG Notation" a "Lonelog"
 
 ## Licenza
