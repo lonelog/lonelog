@@ -91,7 +91,7 @@ Nei file markdown digitali:
 
 - **Metadati della campagna** → YAML front matter (in cima al file)
 - **Titolo della Campagna** → Intestazione di livello 1
-- **Sessioni** → Intestazioni di livello 2 (`## Sessione 1`)
+- **Sessioni** → Intestazioni di livello 2 (`## Session 1`)
 - **Scene** → Intestazioni di livello 3 (`### S1`)
 - **Notazione di base e tracciamento** → Blocchi di codice, per facilitare copia e analisi
 - **Narrativa** → Prosa normale tra i blocchi di codice
@@ -126,8 +126,8 @@ Su carta, usa i rientri che ti vengono naturali. Sono un aiuto alla lettura, non
 #### Markdown digitale
 
 ````markdown
-## Sessione 1
-*Data: 03-09-2025 | Durata: 1h30*
+## Session 1
+*Date: 03-09-2025 | Duration: 1h30*
 
 ### S1 *Biblioteca scolastica dopo l'orario di chiusura*
 
@@ -141,8 +141,8 @@ d: Furtività d6=5 vs CD 4 -> Successo
 #### Taccuino analogico
 
 ```
-=== Sessione 1 ===
-Data: 03-09-2025 | Durata: 1h30
+=== Session 1 ===
+Date: 03-09-2025 | Duration: 1h30
 
 S1 *Biblioteca scolastica dopo l'orario di chiusura*
 @ Intrufolarsi per controllare gli archivi
@@ -301,7 +301,7 @@ Una parentesi subito dopo una risposta, senza etichetta, è sempre un riferiment
 
 #### Abbreviazioni delle risposte
 
-Per i log compatti, questi codici rappresentano le risposte più comuni degli oracoli. Sono gli stessi della specifica inglese (`Y` sta per *Yes*, `N` per *No*), così un log compatto si legge allo stesso modo in ogni lingua:
+Per i log compatti, questi codici rappresentano le risposte più comuni degli oracoli. Come il resto della notazione, restano in inglese (`Y` sta per *Yes*, `N` per *No*):
 
 | Codice | Significato | Codice | Significato |
 |--------|-------------|--------|-------------|
@@ -415,7 +415,7 @@ I tag ti permettono di tracciarli in modo coerente tra scene e sessioni. Il form
 
 Non devi taggare tutto, solo ciò che conta per la tua campagna. Un mercante casuale che non vedrai mai più? Chiamalo semplicemente "il mercante" nella prosa. Un cattivo ricorrente? Taggalo di sicuro.
 
-Ogni tag ha un nome dopo il prefisso di tipo, anche per i personaggi del giocatore: `[PG:Alex|PF 6]`, mai `[PG:PF 6]`.
+Ogni tag ha un nome dopo il prefisso di tipo, anche per i personaggi del giocatore: `[PC:Alex|PF 6]`, mai `[PC:PF 6]`.
 
 **I tag si accumulano.** Un tag successivo si aggiunge a ciò che già si sa dell'elemento; non devi mai ripetere tutto. Quattro regole coprono ogni cambiamento:
 
@@ -429,7 +429,7 @@ Ogni tag ha un nome dopo il prefisso di tipo, anche per i personaggi del giocato
 - `[N:Jonah|-ferito]` — Rimuove *ferito*
 - `[N:Jonah|amichevole>ostile]` — Sostituisce *amichevole* con *ostile*
 - `[N:Guardia|stato:allerta]` poi `[N:Guardia|stato:priva di sensi]` — La guardia ora è priva di sensi, e non più in allerta
-- `[PG:Alex|PF-2|Oro-5]` — Riduce i PF di 2 e l'Oro di 5
+- `[PC:Alex|PF-2|Oro-5]` — Riduce i PF di 2 e l'Oro di 5
 - `[N:Banditi|×6]` poi `[N:Banditi|×4]` — Sei banditi, poi quattro; il nome resta lo stesso
 
 All'interno di un tag, `>` e `→` significano la stessa cosa; usa quello che riesci a digitare. Tieni le quantità fuori dai nomi: `[N:Banditi|×6]`, non `[N:Banditi×6]`, così l'elemento mantiene una sola identità mentre i numeri cambiano. Per azzerare del tutto un elemento, riscrivilo come tag multi-riga (§4.1.8), che si legge come un blocco di stato completo.
@@ -470,33 +470,33 @@ Cerca `[E:` in una campagna e ne ottieni le pietre miliari. Tutto ciò che *si a
 #### 4.1.4 Fili della Trama (Thread)
 
 ```
-[Thread:Trovare la sorella di Jonah|Aperto]
-[Thread:Scoprire la cospirazione|Aperto]
-[Thread:Fuggire dalla città|Chiuso]
+[Thread:Trovare la sorella di Jonah|Open]
+[Thread:Scoprire la cospirazione|Open]
+[Thread:Fuggire dalla città|Closed]
 ```
 
 I thread tracciano le principali domande o gli obiettivi della storia. Stati comuni:
 
-- `Aperto` — thread attivo
-- `Chiuso` — thread risolto
-- `Abbandonato` — thread lasciato cadere
-- Sono ammessi stati personalizzati (es. `Urgente`, `Sottofondo`)
+- `Open` — thread attivo
+- `Closed` — thread risolto
+- `Abandoned` — thread lasciato cadere
+- Sono ammessi stati personalizzati (es. `Urgent`, `Background`)
 
-Un thread ha un solo stato alla volta, quindi cambialo sostituendolo: `[Thread:Fuggire dalla città|Aperto>Chiuso]`.
+Un thread ha un solo stato alla volta, quindi cambialo sostituendolo: `[Thread:Fuggire dalla città|Open>Closed]`.
 
 #### 4.1.5 Personaggio del Giocatore (PG)
 
 ```
-[PG:Alex|PF 8|Stress 0|Equip:Torcia,Taccuino]
-[PG:Elara|PF 15|Munizioni 3|Stato:Ferita]
+[PC:Alex|PF 8|Stress 0|Equip:Torcia,Taccuino]
+[PC:Elara|PF 15|Munizioni 3|Stato:Ferita]
 ```
 
 **Aggiornamento delle statistiche del PG:**
 
-- `[PG:Alex|PF 8]` — Imposta i PF a 8
-- `[PG:Alex|PF-2]` — Riduce i PF di 2, a 6
-- `[PG:Alex|PF 6]` — Imposta i PF a 6, lo stesso risultato scritto in modo esplicito
-- `[PG:Alex|PF+3|Stress-1]` — Più cambiamenti insieme
+- `[PC:Alex|PF 8]` — Imposta i PF a 8
+- `[PC:Alex|PF-2]` — Riduce i PF di 2, a 6
+- `[PC:Alex|PF 6]` — Imposta i PF a 6, lo stesso risultato scritto in modo esplicito
+- `[PC:Alex|PF+3|Stress-1]` — Più cambiamenti insieme
 
 #### 4.1.6 Tag di Riferimento
 
@@ -530,7 +530,7 @@ Il simbolo `#` funziona con ogni tipo di tag: `[#L:Faro]`, `[#Thread:Mistero del
 Quando un tag contiene valori di tipi distinti, raggruppali con prefissi di categoria. Il nome della categoria è seguito da `:` e poi da un elenco, separato da virgole, dei valori che vi appartengono:
 
 ```
-[PG:Jonah|tratto:amichevole,curioso|stato:ferito|stat:PF 8]
+[PC:Jonah|tratto:amichevole,curioso|stato:ferito|stat:PF 8]
 [N:Guardia|ruolo:sentinella|stato:armata,allerta]
 ```
 
@@ -543,20 +543,20 @@ Le categorie sono libere: usa le etichette del vocabolario del tuo gioco. Sono u
 
 Una categoria contiene un solo stato: riscriverla sostituisce ciò che conteneva (§4.1). `[N:Jonah|stato:catturato]` significa che Jonah ora è catturato e non è più ferito. Quando una categoria contiene un elenco, riscrivi l'elenco, oppure aggiungi e togli singole voci con `+` e `-` al suo interno:
 
-- `[PG:Jonah|tratto:amichevole,curioso]` — Jonah è amichevole e curioso
-- `[PG:Jonah|tratto:+spericolato]` — Amichevole, curioso e spericolato
-- `[PG:Jonah|tratto:-curioso]` — Amichevole e spericolato
+- `[PC:Jonah|tratto:amichevole,curioso]` — Jonah è amichevole e curioso
+- `[PC:Jonah|tratto:+spericolato]` — Amichevole, curioso e spericolato
+- `[PC:Jonah|tratto:-curioso]` — Amichevole e spericolato
 
 Se le voci sono lunghe, ripeti la categoria **all'interno dello stesso tag** invece di usare le virgole. Le voci formano un unico elenco: `[Scenario:Incursione|regola:Combattimento notturno|regola:Rinforzi con 6+]` ha due regole. Una virgola separa sempre le voci, quindi non usarla dentro una voce.
 
-Un numero con etichetta è lo stesso numero con o senza categoria. Dopo `[PG:Jonah|stat:PF 8, Stress 2]`, scrivi `[PG:Jonah|PF-2]` per ridurre i PF a 6; lo Stress resta a 2.
+Un numero con etichetta è lo stesso numero con o senza categoria. Dopo `[PC:Jonah|stat:PF 8, Stress 2]`, scrivi `[PC:Jonah|PF-2]` per ridurre i PF a 6; lo Stress resta a 2.
 
 #### 4.1.8 Tag Multi-riga
 
 Per i personaggi con molti tag, la forma a riga singola può diventare difficile da leggere. Spezza un tag su più righe usando lo stesso separatore `|`, con la parentesi di chiusura `]` su una riga propria:
 
 ```
-[PG:Jonah
+[PC:Jonah
   | tratto: amichevole, curioso, spericolato
   | debolezza: ingenuo, facilmente distratto
   | stato: ferito
@@ -569,7 +569,7 @@ La forma multi-riga e quella a riga singola sono equivalenti: usa quella che ris
 **Formato analogico:** Rientra le righe di continuazione e disegna la parentesi di chiusura alla fine dell'ultima riga:
 
 ```
-[PG:Jonah
+[PC:Jonah
   tratto: amichevole, curioso | stato: ferito
   stat: PF 8, Stress 2]
 ```
@@ -758,7 +758,7 @@ tbl: Meteo d4=2 -> Nebbia
 **Costruire un set filtrato da una fonte più ampia:**
 
 ```
-(fonte: temi di Bivius Companion, filtrati per questo arco narrativo)
+(source: temi di Bivius Companion, filtrati per questo arco narrativo)
 tbl: Tema [Tradimento, Redenzione, Sacrificio, Segreti]
 
 tbl: Tema -> Sacrificio
@@ -771,7 +771,7 @@ tbl: Tema -> Sacrificio
 tbl: Piste Disponibili [La soffiata del portuale, La lettera strappata, La stanza chiusa]
 tbl: Piste Disponibili -> La lettera strappata
 => Seguo la pista della lettera che ho trovato nella Sessione 2.
-[Thread:Lettera Strappata|Aperto]
+[Thread:Lettera Strappata|Open]
 ```
 
 La differenza chiave rispetto alle tabelle numerate: i set filtrati catturano *ciò che era disponibile*, non solo ciò che è stato scelto. È particolarmente prezioso quando condividi i log: i lettori vedono le strade non prese accanto a quella che hai scelto.
@@ -859,9 +859,9 @@ A questo servono gli estratti narrativi: ai momenti in cui l'abbreviazione non b
 
 ```
 N (Guardia): "Chi va là?"
-PG: "Resta calmo... resta calmo."
+PC: "Resta calmo... resta calmo."
 N (Guardia): "Fatti vedere!"
-PG: [sussurra] "Non se ne parla."
+PC: [sussurra] "Non se ne parla."
 ```
 
 **Usalo per:** Scambi memorabili, la voce del personaggio, conversazioni importanti. Non devi registrare ogni parola, solo gli scambi che contano.
@@ -890,11 +890,11 @@ A questo servono le meta note: i tuoi commenti fuori dal personaggio, per te ste
 **Formato:** un'etichetta, due punti e il testo, tra parentesi tonde: `(etichetta: testo)`. Le parentesi segnalano "questo è meta, non finzione".
 
 ```
-(nota: provo una regola di furtività alternativa in cui il rumore fa salire l'orologio Allerta)
-(riflessione: scena tesissima! il timer ha funzionato davvero)
+(note: provo una regola di furtività alternativa in cui il rumore fa salire l'orologio Allerta)
+(reflection: scena tesissima! il timer ha funzionato davvero)
 (house: concedo vantaggio su terreno familiare)
 (todo: riprendere questo thread nella prossima sessione)
-(domanda: avrei dovuto tirare? sembrava ovvio)
+(question: avrei dovuto tirare? sembrava ovvio)
 ```
 
 Le parentesi senza etichetta si leggono comunque come meta nota, ma un'etichetta dice al lettore di che tipo di commento si tratta.
@@ -905,18 +905,18 @@ Queste etichette sono **suggerimenti, non regole**, e l'elenco non è completo. 
 
 | Etichetta | Usala per | Esempio |
 |-----------|-----------|---------|
-| `nota:` | Qualsiasi cosa; è quella predefinita quando nessun'altra calza | `(nota: gioco con la regola di furtività alternativa)` |
+| `note:` | Qualsiasi cosa; è quella predefinita quando nessun'altra calza | `(note: gioco con la regola di furtività alternativa)` |
 | `house:` | Una regola della casa o una variante in uso | `(house: vantaggio su terreno familiare)` |
-| `decisione:` | Una decisione presa sul momento su come si applica una regola | `(decisione: la corda conta come attrezzatura da scalata)` |
+| `ruling:` | Una decisione presa sul momento su come si applica una regola | `(ruling: la corda conta come attrezzatura da scalata)` |
 | `interp:` | Come leggi un risultato ambiguo di oracolo o tabella | `(interp: onesto, ma nasconde qualcosa)` |
 | `retcon:` | Una correzione a qualcosa di già registrato | `(retcon: dimenticato il +1 della copertura — Successo)` |
 | `todo:` | Qualcosa da riprendere più tardi | `(todo: riprendere la lettera strappata la prossima sessione)` |
-| `domanda:` | Qualcosa di cui non sei sicuro, regole o finzione | `(domanda: avrei dovuto tirare?)` |
-| `riflessione:` | Com'è stato il gioco; cosa ha funzionato e cosa no | `(riflessione: il timer ha creato tensione)` |
-| `fonte:` | Da dove viene una tabella, una regola o uno spunto | `(fonte: Mythic GME 2e)` |
-| `pausa:` | Una pausa reale nel gioco | `(pausa: 20 min)` |
+| `question:` | Qualcosa di cui non sei sicuro, regole o finzione | `(question: avrei dovuto tirare?)` |
+| `reflection:` | Com'è stato il gioco; cosa ha funzionato e cosa no | `(reflection: il timer ha creato tensione)` |
+| `source:` | Da dove viene una tabella, una regola o uno spunto | `(source: Mythic GME 2e)` |
+| `break:` | Una pausa reale nel gioco | `(break: 20 min)` |
 
-`promemoria:` e `house rule:`, presenti nei log più vecchi, si leggono come `todo:` e `house:`.
+`reminder:` e `house rule:`, presenti nei log più vecchi, si leggono come `todo:` e `house:`.
 
 #### Retcon e correzioni
 
@@ -964,7 +964,7 @@ title: Mistero a Clearview
 ruleset: Loner + Mythic Oracle
 genre: Mistero adolescenziale / soprannaturale
 player: Roberto
-pcs: Alex [PG:Alex|PF 8|Stress 0|Equip:Torcia,Taccuino]
+pcs: Alex [PC:Alex|PF 8|Stress 0|Equip:Torcia,Taccuino]
 start_date: 2025-09-03
 last_update: 2025-10-28
 tools: Oracoli - Mythic, tabelle Eventi Casuali
@@ -977,25 +977,25 @@ notes: Ispirato alle serie mystery per ragazzi degli anni '80
 **Per i taccuini analogici**, scrivi un blocco di intestazione della campagna:
 
 ```
-=== Registro Campagna: Mistero a Clearview ===
-[Titolo]        Mistero a Clearview
-[Regolamento]   Loner + Mythic Oracle
-[Genere]        Mistero adolescenziale / soprannaturale
-[Giocatore]     Roberto
-[PG]            Alex [PG:Alex|PF 8|Stress 0|Equip:Torcia,Taccuino]
-[Data Inizio]   03-09-2025
-[Ultimo Agg.]   28-10-2025
-[Strumenti]     Oracoli: Mythic, tabelle Eventi Casuali
-[Temi]          Amicizia, coraggio, segreti
-[Tono]          Inquietante ma giocoso
-[Note]          Ispirato alle serie mystery per ragazzi degli anni '80
+=== Campaign Log: Mistero a Clearview ===
+[Title]        Mistero a Clearview
+[Ruleset]      Loner + Mythic Oracle
+[Genre]        Mistero adolescenziale / soprannaturale
+[Player]       Roberto
+[PCs]          Alex [PC:Alex|PF 8|Stress 0|Equip:Torcia,Taccuino]
+[Start Date]   03-09-2025
+[Last Update]  28-10-2025
+[Tools]        Oracoli: Mythic, tabelle Eventi Casuali
+[Themes]       Amicizia, coraggio, segreti
+[Tone]         Inquietante ma giocoso
+[Notes]        Ispirato alle serie mystery per ragazzi degli anni '80
 ```
 
 **Campi opzionali** (da aggiungere al bisogno):
 
-- `[Ambientazione]` — Dettagli geografici o del mondo
-- `[Ispirazione]` — Media che hanno ispirato la campagna
-- `[Strumenti di Sicurezza]` — X-card, linee/veli, ecc.
+- `[Setting]` — Dettagli geografici o del mondo
+- `[Inspiration]` — Media che hanno ispirato la campagna
+- `[Safety Tools]` — X-card, linee/veli, ecc.
 
 ### 5.2 Intestazione Sessione
 
@@ -1019,32 +1019,32 @@ Come per le intestazioni di campagna, i formati digitali e analogici gestiscono 
 #### 5.2.1 Formato digitale (intestazione markdown)
 
 ```markdown
-## Sessione 1
-*Data: 03-09-2025 | Durata: 1h30 | Scene: S1-S2*
+## Session 1
+*Date: 03-09-2025 | Duration: 1h30 | Scenes: S1-S2*
 
-**Riassunto:** Prima sessione, introduzione di Alex e del mistero.
+**Recap:** Prima sessione, introduzione di Alex e del mistero.
 
-**Obiettivi:** Impostare il mistero centrale, stabilire il faro come luogo chiave.
+**Goals:** Impostare il mistero centrale, stabilire il faro come luogo chiave.
 ```
 
 #### 5.2.2 Formato analogico (intestazione scritta)
 
 ```
-=== Sessione 1 ===
-[Data]        03-09-2025
-[Durata]      1h30
-[Scene]       S1-S2
-[Riassunto]   Prima sessione, introduzione di Alex e del mistero.
-[Obiettivi]   Impostare il mistero centrale, stabilire il faro.
+=== Session 1 ===
+[Date]        03-09-2025
+[Duration]    1h30
+[Scenes]      S1-S2
+[Recap]       Prima sessione, introduzione di Alex e del mistero.
+[Goals]       Impostare il mistero centrale, stabilire il faro.
 ```
 
-Per un'intestazione breve, metti invece data e durata su una sola riga, come in §2.4: `Data: 03-09-2025 | Durata: 1h30`. Entrambe le forme sono valide.
+Per un'intestazione breve, metti invece data e durata su una sola riga, come in §2.4: `Date: 03-09-2025 | Duration: 1h30`. Entrambe le forme sono valide.
 
 **Campi opzionali:**
 
-- `[Umore]` — Tono previsto o effettivo della sessione
-- `[Note]` — Varianti di regole, esperimenti o condizioni speciali
-- `[Thread]` — Thread attivi in questa sessione
+- `[Mood]` — Tono previsto o effettivo della sessione
+- `[Notes]` — Varianti di regole, esperimenti o condizioni speciali
+- `[Threads]` — Thread attivi in questa sessione
 
 ### 5.3 Struttura della Scena
 
@@ -1086,7 +1086,7 @@ S1 *Sala comune della taverna, sera*
 @ Chiedere al locandiere che voci girano
 d: Carisma d6=5 vs CD 4 -> Successo
 => Si avvicina e mi parla di strane luci al vecchio mulino.
-[Thread:Strane Luci|Aperto]
+[Thread:Strane Luci|Open]
 
 S2 *Fuori dalla taverna, notte*
 @ Dirigersi verso il mulino
@@ -1128,15 +1128,15 @@ S8 *Alloggi del guardiano del faro*
 @ Cercare indizi sulla scrivania
 d: Investigazione d6=6 vs CD 4 -> Successo
 => Trovo una fotografia sbiadita. È... mia madre? È in piedi davanti a questo faro!
-[Thread:Il Legame della Madre|Aperto]
+[Thread:Il Legame della Madre|Open]
 
 S8a *Flashback: Casa, 15 anni fa*
-(nota: ricordo risvegliato dalla fotografia)
+(note: ricordo risvegliato dalla fotografia)
 ? Mia madre ha mai parlato di un faro?
 -> Sì, ma... (d6=5)
 => Ne parlò una volta, brevemente, poi cambiò subito argomento.
 
-PG (Io da piccolo): "Mamma, dov'è questo posto?"
+PC (Io da piccolo): "Mamma, dov'è questo posto?"
 N (Madre): [nervosa] "Solo un vecchio posto. Niente di importante."
 
 S8b *Flashback: Studio della madre, 14 anni fa*
@@ -1186,8 +1186,8 @@ T1-S3 *Faro, continua*
 **Esempio completo:**
 
 ```
-=== Sessione 3 ===
-[Linee narrative] Storia principale (T1), Indagine in città (T2)
+=== Session 3 ===
+[Storylines] Storia principale (T1), Indagine in città (T2)
 
 T1-S1 *Torre del faro, crepuscolo* @(Alex)
 @ Salire in cima
@@ -1234,8 +1234,8 @@ Continua con numeri di scena semplici, a partire dal numero di scena più alto u
 T1-S6 *Alex fugge dal faro*
 T2-S6 *Jordan guida verso il faro*
 
-S7 *Ingresso del faro* (nota: le linee narrative T1 e T2 si uniscono)
-[PG:Alex|ferito] [PG:Jordan|preoccupato]
+S7 *Ingresso del faro* (note: le linee narrative T1 e T2 si uniscono)
+[PC:Alex|ferito] [PC:Jordan|preoccupato]
 @(Jordan) Aiuta Alex a salire in macchina
 ```
 
@@ -1275,7 +1275,7 @@ S12.1 *Erboristeria, mattina*
 d: Persuasione d6=5 vs CD 4 -> Successo
 => L'erborista mi fa uno sconto.
 [Track:Componenti Rituale 1/3]
-[PG:Alex|Oro-5]
+[PC:Alex|Oro-5]
 
 S12.2 *Fabbro, pomeriggio*
 @ Ottenere un pugnale d'argento
@@ -1327,7 +1327,7 @@ S8.3 *Settimana 3: Discesa nelle lande*
 d: Sopravvivenza d6=4 vs CD 6 -> Fallimento
 => Mi perdo per due giorni.
 [Clock:Provviste in Esaurimento 4/4]
-[PG:Alex|senza razioni]
+[PC:Alex|senza razioni]
 
 S9 *Arrivo nelle Lande del Nord*
 => Esausto e affamato, ma ce l'ho fatta.
@@ -1420,7 +1420,7 @@ Forma compatta (§3), nessuna formattazione: perfetta per il gioco veloce.
 ```
 S1 @Furtività d:4<5 ->F => rumore [Clock:Allerta 1/6] ?Visto? ->Nb (3) => distratti
 S2 @Cerca d:6≥4 ->S => trova chiave [Track:Indizi 1/4] ?Trappola? ->Ya (6) => punte, e sono avvelenate!
-S3 @Schiva d:3<5 ->F => [PG:Alex|PF-2] => sanguina, serve ritirarsi
+S3 @Schiva d:3<5 ->F => [PC:Alex|PF-2] => sanguina, serve ritirarsi
 ```
 
 ### 6.2 Formato Ibrido: Digitale e Analogico
@@ -1440,7 +1440,7 @@ d: Furtività d6=2 vs CD 4 -> Fallimento
 => Sono distratte, ma una guardia si sofferma. [N:Guardia|vigile]
 
 N (Guardia): "Chi va là?"
-PG: "Resta calmo... resta calmo."
+PC: "Resta calmo... resta calmo."
 ```
 
 La luce della torcia della guardia spazza le pareti del vicolo. Mi schiaccio
@@ -1457,15 +1457,15 @@ title: Mistero a Clearview
 ruleset: Loner + Mythic Oracle
 genre: Mistero adolescenziale / soprannaturale
 player: Roberto
-pcs: Alex [PG:Alex|PF 8|Stress 0]
+pcs: Alex [PC:Alex|PF 8|Stress 0]
 start_date: 2025-09-03
 last_update: 2025-10-28
 ---
 
 # Mistero a Clearview
 
-## Sessione 1
-*Data: 03-09-2025 | Durata: 1h30*
+## Session 1
+*Date: 03-09-2025 | Duration: 1h30*
 
 ### S1 *Biblioteca scolastica dopo l'orario di chiusura*
 
@@ -1483,7 +1483,7 @@ La pagina è ingiallita dal tempo. La grafia è tremolante: "La luce
 ci chiama. Non dobbiamo rispondere."
 
 ```
-[Thread:Mistero del Faro|Aperto]
+[Thread:Mistero del Faro|Open]
 ```
 
 ### S2 *Fuori dalla biblioteca, corridoio vuoto*
@@ -1494,7 +1494,7 @@ ci chiama. Non dobbiamo rispondere."
 => Si avvicina un custode, ma non mi ha ancora notato. [N:Custode|stanco|sospettoso]
 
 N (Custode): "Mi era parso di sentire qualcosa..."
-PG (Alex, sussurro): "Devo andarmene da qui."
+PC (Alex, sussurro): "Devo andarmene da qui."
 ```
 
 Mi raggelo. Le sue chiavi tintinnano mentre passa davanti alla porta.
@@ -1505,10 +1505,10 @@ d: Furtività d6=6 vs CD 4 -> Successo
 => Scappo nella notte, al sicuro.
 ```
 
-## Sessione 2
-*Data: 10-09-2025 | Durata: 2h*
+## Session 2
+*Date: 10-09-2025 | Duration: 2h*
 
-**Riassunto:** Trovata una pagina di diario che accenna al faro. Quasi scoperto in biblioteca.
+**Recap:** Trovata una pagina di diario che accenna al faro. Quasi scoperto in biblioteca.
 
 ### S3 *Sentiero verso il vecchio faro, Giorno 2*
 
@@ -1527,13 +1527,13 @@ d: Furtività d6=2 vs CD 4 -> Fallimento
 ```
 @ Cercare sul pavimento segni di attività
 d: Investigazione d6=6 vs CD 4 -> Successo
-=> Trovo orme fresche nella polvere. [Thread:Chi sta usando il faro?|Aperto]
+=> Trovo orme fresche nella polvere. [Thread:Chi sta usando il faro?|Open]
 
 ? Cosa c'è a terra vicino alle scale?
 tbl: Detriti del Faro d100=42 -> Una lanterna rotta
 => Una lanterna crepata, ancora calda. [Track:Indizi sul Faro 2/6]
 
-PG (Alex, pensando): "Questo posto non è così abbandonato come tutti pensano..."
+PC (Alex, pensando): "Questo posto non è così abbandonato come tutti pensano..."
 ```
 
 Qualcuno è stato qui. Di recente.
@@ -1544,18 +1544,18 @@ Qualcuno è stato qui. Di recente.
 La stessa campagna in un taccuino. Cambiano solo le intestazioni; ogni riga di notazione è scritta esattamente come in 6.3.
 
 ```
-=== Registro Campagna: Mistero a Clearview ===
-[Titolo]        Mistero a Clearview
-[Regolamento]   Loner + Mythic Oracle
-[Genere]        Mistero adolescenziale / soprannaturale
-[Giocatore]     Roberto
-[PG]            Alex [PG:Alex|PF 8|Stress 0]
-[Data Inizio]   03-09-2025
-[Ultimo Agg.]   28-10-2025
+=== Campaign Log: Mistero a Clearview ===
+[Title]        Mistero a Clearview
+[Ruleset]      Loner + Mythic Oracle
+[Genre]        Mistero adolescenziale / soprannaturale
+[Player]       Roberto
+[PCs]          Alex [PC:Alex|PF 8|Stress 0]
+[Start Date]   03-09-2025
+[Last Update]  28-10-2025
 
-=== Sessione 1 ===
-[Data]        03-09-2025
-[Durata]      1h30
+=== Session 1 ===
+[Date]        03-09-2025
+[Duration]    1h30
 
 S1 *Biblioteca scolastica dopo l'orario di chiusura*
 
@@ -1569,7 +1569,7 @@ d: Furtività d6=5 vs CD 4 -> Successo
 
 La pagina è ingiallita. Scrittura tremante: "La luce ci chiama."
 
-[Thread:Mistero del Faro|Aperto]
+[Thread:Mistero del Faro|Open]
 ```
 
 ## 7. Best Practices
@@ -1712,8 +1712,8 @@ notes:
 
 # [Titolo Campagna]
 
-## Sessione 1
-*Data: | Durata: *
+## Session 1
+*Date: | Duration: *
 
 ### S1 *Scena iniziale*
 
@@ -1727,22 +1727,22 @@ Il tuo log di gioco qui...
 Per i taccuini cartacei, scrivi questo blocco di intestazione all'inizio del log della tua campagna. Mantienilo semplice: puoi sempre aggiungere altri dettagli in seguito.
 
 ```
-=== Registro Campagna: [Titolo] ===
-[Titolo]        
-[Regolamento]   
-[Genere]        
-[Giocatore]     
-[PG]            
-[Data Inizio]   
-[Ultimo Agg.]   
-[Strumenti]     
-[Temi]          
-[Tono]          
-[Note]          
+=== Campaign Log: [Titolo] ===
+[Title]        
+[Ruleset]      
+[Genre]        
+[Player]       
+[PCs]          
+[Start Date]   
+[Last Update]  
+[Tools]        
+[Themes]       
+[Tone]         
+[Notes]        
 
-=== Sessione 1 ===
-[Data]        
-[Durata]      
+=== Session 1 ===
+[Date]        
+[Duration]    
 
 S1 *Scena iniziale*
 
@@ -1758,12 +1758,12 @@ Compila ciò che è utile e salta ciò che non lo è. L'unico campo essenziale �
 **Digitale:**
 
 ````markdown
-## Sessione X
-*Data: | Durata: | Scene: *
+## Session X
+*Date: | Duration: | Scenes: *
 
-**Riassunto:** 
+**Recap:** 
 
-**Obiettivi:** 
+**Goals:** 
 
 ### S1 *Descrizione scena*
 ````
@@ -1771,11 +1771,11 @@ Compila ciò che è utile e salta ciò che non lo è. L'unico campo essenziale �
 **Analogico:**
 
 ```
-=== Sessione X ===
-[Data]        
-[Durata]      
-[Riassunto]   
-[Obiettivi]   
+=== Session X ===
+[Date]        
+[Duration]    
+[Recap]       
+[Goals]       
 
 S1 *Descrizione scena*
 ```
@@ -1960,7 +1960,7 @@ A volte una risposta non accende nulla. Fai una domanda più precisa, e lascia l
 ```
 ? Cosa c'è dietro la porta?
 tbl: Contenuto della Stanza d6=3 -> Niente di rilevante
-(nota: non si adatta alla scena, chiedo qualcosa di più preciso)
+(note: non si adatta alla scena, chiedo qualcosa di più preciso)
 ? C'è pericolo dietro la porta?
 -> Sì, e... (d6=6)
 => Pericolo, ed è immediato!
@@ -2086,10 +2086,10 @@ La forma standard mette ogni elemento su una riga propria. La forma compatta li 
 
 #### A.3 Tag
 
-- `[PG:Nome|valori]` — Personaggio del giocatore
+- `[PC:Nome|valori]` — Personaggio del giocatore
 - `[N:Nome|valori]` — PNG
 - `[L:Nome|valori]` — Luogo
-- `[Thread:Nome|stato]` — Filo della trama (`Aperto`, `Chiuso`, `Abbandonato`, …)
+- `[Thread:Nome|stato]` — Filo della trama (`Open`, `Closed`, `Abandoned`, …)
 - `[E:Nome]` — Un evento importante che è accaduto
 - `[#N:Nome]` — Riferimento a un elemento definito in precedenza (qualsiasi tipo)
 - `[N:Nome|cat:v,v|cat:v]` — Valori raggruppati in categorie
@@ -2144,12 +2144,12 @@ La forma standard mette ogni elemento su una riga propria. La forma compatta li 
 |-----------|-------------|
 | `=> Prosa` | Breve descrizione inline |
 | `N (Nome): "Battuta"` | Dialogo di un PNG |
-| `PG (Nome): "Battuta"` | Dialogo di un PG |
+| `PC (Nome): "Battuta"` | Dialogo di un PG |
 | `\---` … `---\` | Blocco lungo: documenti, descrizioni estese |
 
 #### A.8 Meta
 
-`(etichetta: testo)` — una nota fuori dal personaggio. Etichette suggerite: `nota:`, `house:`, `decisione:`, `interp:`, `retcon:`, `todo:`, `domanda:`, `riflessione:`, `fonte:`, `pausa:`. Va bene anche qualsiasi altra etichetta.
+`(etichetta: testo)` — una nota fuori dal personaggio. Etichette suggerite: `note:`, `house:`, `ruling:`, `interp:`, `retcon:`, `todo:`, `question:`, `reflection:`, `source:`, `break:`. Va bene anche qualsiasi altra etichetta.
 
 #### A.9 Riga di Esempio Completa
 
@@ -2263,7 +2263,7 @@ Questa appendice riformula le regole di Lonelog in forma compatta e normativa, p
 3. Un tag PUÒ occupare più righe: `[Tipo:Nome` sulla prima riga, un `| valore` per ogni riga successiva e `]` su una riga propria. Nella forma analogica, le righe di continuazione sono rientrate senza `|` iniziale, ogni riga inizia un nuovo valore e `]` chiude l'ultima riga.
 4. I tag **si accumulano**: un tag successivo per lo stesso elemento aggiunge i suoi valori a quelli già noti. `-valore` rimuove un valore. `vecchio>nuovo` (o `vecchio→nuovo`) ne sostituisce uno. Un valore scritto come `categoria:valore` sostituisce tutto ciò che quella categoria conteneva nei tag precedenti; una categoria ripetuta all'interno di un solo tag forma un elenco. Una virgola separa sempre le voci; `categoria:+v` e `categoria:-v` vi aggiungono o tolgono una voce. Un numero scritto come `Stat N` viene impostato; `Stat+N` e `Stat-N` lo modificano. Un numero con etichetta è lo stesso numero con o senza categoria (`stat:PF 8`, `PF 8`). Una quantità si scrive `×N`, si imposta con un nuovo `×N` e si modifica con `×+N` o `×-N`. Le quantità NON DEVONO far parte del nome.
 5. `[#Tipo:Nome]` rimanda a un elemento definito in precedenza e non cambia nulla.
-6. I tipi di base sono `PG`, `N`, `L`, `Thread`, `E`, `Clock`, `Track` e `Timer`. `PG` è la forma italiana del tipo `PC` della specifica inglese; gli altri tipi sono identici. `Clock` e `Track` prendono `X/Y` dopo il nome; `Timer` prende `X`; `E` non ha contatore. Un contatore di progresso si imposta riscrivendolo e si modifica con `+N` o `-N` dopo il nome (`[Clock:Allerta+1]`). Un thread ha un solo stato, che si cambia con `vecchio>nuovo`. Gli add-on POSSONO definire altri tipi.
+6. I tipi di base sono `PC`, `N`, `L`, `Thread`, `E`, `Clock`, `Track` e `Timer`. `Clock` e `Track` prendono `X/Y` dopo il nome; `Timer` prende `X`; `E` non ha contatore. Un contatore di progresso si imposta riscrivendolo e si modifica con `+N` o `-N` dopo il nome (`[Clock:Allerta+1]`). Un thread ha un solo stato, che si cambia con `vecchio>nuovo`. Gli add-on POSSONO definire altri tipi.
 7. I valori si identificano per ciò che sono, non per la loro posizione: un numero con etichetta (`PF 6`), una quantità (`×12`), una categoria (`stato:ripulita`) o un valore semplice. I tag degli add-on NON DOVREBBERO dipendere dall'ordine dei loro valori.
 8. Il nome di un tag identifica un solo elemento. Per i tag che tracciano qualcosa di posseduto, come una borsa di monete o le scorte di un gruppo, il nome è il proprietario: `[Wealth:Kael|Oro 45]`.
 
@@ -2325,17 +2325,18 @@ Queste forme compaiono nei log scritti per versioni precedenti. Restano valide e
 | `[E:Nome X/Y]` | `[Clock:Nome X/Y]` | v1.7 |
 | `gen: Nome -> risultato` | `tbl: Nome -> risultato` | v1.7 |
 | `=> risultato [tbl]` | `tbl: Nome -> risultato` | v1.7 |
-| `T1+T2-S#` | `S#` con `(nota: le linee narrative si uniscono)` | v1.7 |
-| `(promemoria: …)`, `(house rule: …)` | `(todo: …)`, `(house: …)` | v1.7 |
+| `T1+T2-S#` | `S#` con `(note: le linee narrative si uniscono)` | v1.7 |
+| `(reminder: …)`, `(house rule: …)` | `(todo: …)`, `(house: …)` | v1.7 |
 
 La v1.7 ha anche reso più rigoroso il modo in cui i tag si scrivono e si aggiornano. Anche queste vecchie forme di tag restano leggibili:
 
 - `[N:Banditi×6]` — una quantità dentro il nome. Ora: `[N:Banditi|×6]`, così l'elemento mantiene il nome quando la quantità cambia.
 - Uno stato esclusivo riscritto come valore semplice, come `[N:Guardia|allerta]` seguito da `[N:Guardia|priva di sensi]`. Una persona capisce che il secondo valore sostituisce il primo. Uno strumento non può distinguere questo caso da due valori che si sommano, quindi PUÒ conservarli entrambi. Ora: `[N:Guardia|stato:priva di sensi]`, oppure `[N:Guardia|allerta>priva di sensi]`.
-- Un thread riscritto con un nuovo stato, come `[Thread:Fuga|Chiuso]`. Ora: `[Thread:Fuga|Aperto>Chiuso]`.
+- Un thread riscritto con un nuovo stato, come `[Thread:Fuga|Closed]`. Ora: `[Thread:Fuga|Open>Closed]`.
 - Aritmetica sul nome, come `[Inv:Torcia-1]` o `[Wealth:Oro+15]`. Ora la variazione è un valore: `[Inv:Torcia|×-1]`, `[Wealth:Kael|Oro+15]`.
 - Un tag senza nome, come `[Wealth:Oro 45]` o `[Party:Oro 150]`. Ora il nome è il proprietario: `[Wealth:Kael|Oro 45]`, `[Party:Compagnia|Oro 150]`.
 - Campi che dipendono dalla posizione, come `[R:3|ripulita|biblioteca]`. Leggi ogni valore per ciò che è. Ora: `[R:3|stato:ripulita|biblioteca]`.
+- Parole della notazione tradotte, come nelle versioni italiane precedenti: `[PG:Alex|PF 8]`, `[Thread:Fuga|Aperto]`, `(nota: …)`. Ora la notazione resta in inglese: `[PC:Alex|PF 8]`, `[Thread:Fuga|Open]`, `(note: …)`.
 - `->` usato come freccia nella prosa o dentro un tag. Ora `->` segna solo gli esiti; dentro un tag, un cambiamento è `vecchio>nuovo`.
 
 ## Crediti e Licenza
