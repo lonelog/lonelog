@@ -27,12 +27,21 @@ on:
         description: "Only push to itch.io; leave the GitHub Release as it is"
         type: boolean
         default: false
+      github_only:
+        description: "Only replace the files of the GitHub Release; leave itch.io and the release notes as they are"
+        type: boolean
+        default: false
+      source_ref:
+        description: "Build from this branch or commit instead of the tag, e.g. main, to fix the files of a published release"
+        default: ""
 
 permissions:
   contents: write
 
 env:
   TAG: ${{ github.event.inputs.tag || github.ref_name }}
+  # What to render: the tag, unless source_ref says otherwise.
+  SOURCE: ${{ github.event.inputs.source_ref || github.event.inputs.tag || github.ref_name }}
   # Languages packaged into the release. IT and FR join once their
   # translations reach parity with the core spec. (The website always has all.)
   RELEASE_LANGS: "en"
@@ -43,7 +52,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.SOURCE }}
 
       - uses: ./.github/actions/render
 
@@ -94,13 +103,13 @@ jobs:
         with:
           tag_name: ${{ env.TAG }}
           name: "Lonelog ${{ env.TAG }}"
-          generate_release_notes: true
+          generate_release_notes: ${{ !inputs.github_only }}
           files: |
             dist/*.zip
             dist/lonelog-en-*/*.pdf
 
   itch-targets:
-    if: vars.ITCH_PUSH == 'true'
+    if: ${{ vars.ITCH_PUSH == 'true' && !inputs.github_only }}
     needs: build
     runs-on: ubuntu-latest
     outputs:
@@ -108,7 +117,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.SOURCE }}
           sparse-checkout: |
             .github/itch-targets.json
             docs/*/*.md
